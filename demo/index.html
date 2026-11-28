@@ -1,0 +1,909 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f9fc"><title>Проект 13 — концепт Claude</title><script id="preview-theme">
+/* Appearance only: no accounts, API requests or private data. Run before CSS. */
+(() => {
+  'use strict';
+  const key = 'project13.appearance';
+  const allowed = ['system', 'light', 'dark'];
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  let preference = 'system';
+  try { const saved = localStorage.getItem(key); if (allowed.includes(saved)) preference = saved; } catch (_) {}
+  const apply = () => {
+    const resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.themePreference = preference;
+    document.documentElement.style.colorScheme = resolved;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', resolved === 'dark' ? '#080809' : '#f8f9fc');
+    document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = preference; });
+  };
+  const bind = () => {
+    document.querySelectorAll('[data-theme-select]').forEach(select => {
+      select.addEventListener('change', () => {
+        preference = allowed.includes(select.value) ? select.value : 'system';
+        try { localStorage.setItem(key, preference); } catch (_) {}
+        apply();
+      });
+    });
+    apply();
+  };
+  apply();
+  if (media.addEventListener) media.addEventListener('change', () => { if (preference === 'system') apply(); });
+  else if (media.addListener) media.addListener(() => { if (preference === 'system') apply(); });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      preference = allowed.includes(event.newValue) ? event.newValue : 'system';
+      apply();
+    }
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+  else bind();
+})();
+</script><style>/* Project 13 — Claude reference, native system typography, light/dark appearance. */
+:root{color-scheme:light;--bg:#f8f9fc;--paper:#fff;--raised:#f0f1f5;--ink:#202124;--muted:#636670;--line:#e0e2e8;--accent:#202124;--accent-soft:#eceef3;--primary:#202124;--on-primary:#fff;--hover:#e8eaf0;--input:#fff;--focus:#5869ad;--danger:#ae263d;--warning-bg:#fff5df;--warning-ink:#735313;--orb-top:#fff;--orb-bottom:#eceef4;--orb-shadow:#9ba5bd45;--header:#f8f9fcf2;--shadow:0 6px 24px #1c263b07;--radius:22px;--sidebar:232px;--public-header:80px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;background:var(--bg);color:var(--ink)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080809;--paper:#101012;--raised:#1b1c20;--ink:#f2f3f5;--muted:#a2a5af;--line:#2a2b31;--accent:#f2f3f5;--accent-soft:#202126;--primary:#f2f3f5;--on-primary:#17181b;--hover:#27282e;--input:#111113;--focus:#a6b4f1;--danger:#ff9faf;--warning-bg:#30291a;--warning-ink:#ecd3a0;--orb-top:#282b32;--orb-bottom:#15171c;--orb-shadow:#b9c8f52b;--header:#080809f2;--shadow:0 6px 24px #00000012}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--ink);text-underline-offset:4px}a,button,input,textarea,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,3.4vw,46px);letter-spacing:-.045em;font-weight:600;line-height:1.1;margin-bottom:18px}h2{font-size:25px;letter-spacing:-.035em;font-weight:600;line-height:1.2}h3{font-size:18px;letter-spacing:-.02em;line-height:1.4;font-weight:600}p{line-height:1.65}small{font-size:12px}[hidden]{display:none!important}button:disabled{opacity:.5;cursor:not-allowed}.muted,.small-text,.status-note{color:var(--muted)}.small-text{font-size:13px}.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--paper);padding:14px;border-radius:10px}.skip:focus{top:12px}.local-banner{padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;background:var(--raised);color:var(--muted)}.accounts-mode .local-banner{display:none}.dot{width:6px;height:6px;background:var(--ink);border-radius:50%}.banner-detail{margin-left:20px}.layout{display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:100svh}.sidebar{background:var(--bg);border-right:1px solid var(--line);padding:30px 22px;display:flex;flex-direction:column;gap:4px}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:550;text-decoration:none;letter-spacing:-.025em}.brand small{display:block;font-size:11px;letter-spacing:0;font-weight:400;margin-top:4px;color:var(--muted)}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:23px;font-weight:400;letter-spacing:-2px;padding-right:2px}.nav-caption{font-size:10px;letter-spacing:.16em;margin:40px 12px 12px;color:var(--muted)}nav{display:grid;gap:5px}.nav-link{display:flex;align-items:center;gap:11px;padding:12px;border-radius:12px;text-decoration:none;font-size:13px;color:var(--muted)}.nav-link:hover{background:var(--raised);color:var(--ink)}.nav-link.active{color:var(--ink);background:var(--accent-soft);font-weight:600}.nav-icon{width:20px;text-align:center}.nav-icon svg{display:block;width:20px;height:20px}.sidebar-foot{margin-top:auto;padding:40px 12px 0;font-size:12px;color:var(--muted)}.sidebar-foot a{font-size:12px}.topbar{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 36px;border-bottom:1px solid var(--line)}.eyebrow{display:block;font-size:10px;font-weight:500;letter-spacing:.15em;color:var(--muted);margin-bottom:10px}#breadcrumb{font-size:14px}.toolbar{display:flex;gap:12px;align-items:center}.network{font-size:11px;color:var(--muted)}.network.offline{color:var(--danger)}.button,.profile{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);border-radius:999px;padding:12px 23px;min-height:46px;font-size:14px;font-weight:500;line-height:1.3;text-decoration:none;transition:opacity .15s,transform .15s}.button:hover,.profile:hover{opacity:.84}.button.secondary,.profile{background:transparent;color:var(--ink);border-color:var(--line)}.button.secondary:hover,.profile:hover{background:var(--raised);opacity:1}.button.subtle{background:transparent;color:var(--ink);border-color:transparent}.button.small{font-size:12px;min-height:40px;padding:9px 15px}.profile{max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;padding:10px 17px}.buttons{display:flex;gap:12px;flex-wrap:wrap}.theme-control{position:relative;display:flex;align-items:center;gap:7px;color:var(--muted);font-size:12px;white-space:nowrap}.theme-control svg{width:17px;height:17px;flex-shrink:0}.theme-control select{width:132px;min-height:40px;padding:8px 24px 8px 10px;border-radius:999px;font-size:12px;background:var(--paper)}main{max-width:1280px;margin:0 auto;padding:38px 36px;min-height:calc(100svh - 160px)}footer{padding:20px 36px 30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:30px 0 20px}.section-head h2{margin:0;font-size:23px}.section-head a{font-size:13px}.card,.stat{min-width:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow)}.card{padding:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;margin-bottom:28px}.hero-copy{max-width:650px}.hero p{font-size:14px;color:var(--muted)}.hero-side{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.big-number{font-size:52px;letter-spacing:-.06em;font-weight:400}.hero-side small{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}.stat{padding:23px;display:flex;align-items:center;justify-content:space-between;gap:12px}.stat span{font-size:12px;color:var(--muted)}.stat b{font-size:27px;font-weight:450}.service-card{position:relative;display:flex;flex-direction:column;padding:25px;min-height:246px;transition:border-color .15s,transform .15s}.service-card:hover{border-color:var(--muted);transform:translateY(-2px)}.service-card:focus-within{outline:2px solid var(--focus);outline-offset:3px}.service-top{display:flex;justify-content:space-between;align-items:center}.service-symbol{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--raised);font-size:20px}.service-number{font-size:11px;color:var(--muted)}.service-card h3{font-size:18px;margin:24px 0 12px}.service-card p{flex:1;font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px}.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:15px}.card-bottom span{font-size:12px;color:var(--muted)}.link-arrow{font-size:20px;text-decoration:none;padding:4px 8px}.link-arrow::after{content:"";position:absolute;inset:0}.tag,.badge{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:6px 11px;background:var(--accent-soft);color:var(--ink);font-size:10px;font-weight:600;line-height:1.3;white-space:nowrap}.badge.in_progress{background:var(--primary);color:var(--on-primary)}.badge.review{background:var(--raised);border:1px solid var(--muted)}.badge.cancelled{color:var(--muted)}.badge.clarification{background:var(--warning-bg);color:var(--warning-ink)}.orders{padding:0;overflow:hidden}.order-row{display:grid;grid-template-columns:86px minmax(100px,1fr) 125px 105px;align-items:center;gap:16px;padding:20px 23px;border-bottom:1px solid var(--line);text-decoration:none;font-size:13px}.order-row:last-child{border-bottom:0}.order-row:hover{background:var(--raised)}.order-row.header{background:var(--raised);color:var(--muted);font-size:10px;letter-spacing:.08em}.order-title{display:block;font-size:14px;font-weight:550;margin-bottom:6px;overflow-wrap:anywhere}.order-sub{color:var(--muted);font-size:12px}.code-pill{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:28px}.page-heading h1{font-size:36px}.page-heading p{font-size:14px;color:var(--muted);max-width:650px;margin:0}.form-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px}.form-card{padding:30px}.field{display:block;margin-bottom:22px}.field>span{display:block;font-size:12px;font-weight:500;margin-bottom:9px}.field small{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:7px}input:not([type=checkbox]),textarea,select{width:100%;border:1px solid var(--line);border-radius:15px;background:var(--input);color:var(--ink);padding:14px;font-size:16px;min-height:48px}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}input[type=file]{padding:16px;border-style:dashed;font-size:13px;line-height:1.6}input[type=file]::file-selector-button{font:inherit;background:var(--raised);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:9px;margin-right:10px}input[type=checkbox]{accent-color:var(--primary)}textarea{resize:vertical;min-height:120px}.form-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-feedback,.field-error{color:var(--danger);font-size:13px;line-height:1.5}.status-note{font-size:12px;line-height:1.6;margin-top:16px}.steps{list-style:none;counter-reset:step;padding:0}.steps li{position:relative;padding-left:36px;margin-bottom:23px;font-size:13px;line-height:1.65;color:var(--muted)}.steps li:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;border:1px solid var(--line);width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:11px}.steps b{display:block;color:var(--ink);font-weight:500}.notice-box{padding:17px 19px;background:var(--raised);border-radius:14px;color:var(--muted);font-size:13px;line-height:1.6;margin:20px 0}.notice-box.warning,.message.internal{background:var(--warning-bg);color:var(--warning-ink)}.empty{padding:38px 24px;text-align:center;color:var(--muted)}.empty h3{color:var(--ink)}.empty p{font-size:14px;max-width:440px;margin:0 auto 20px}.filterbar{display:flex;gap:12px;margin-bottom:20px}.filterbar input{min-width:0;flex:1}.filterbar select{width:190px}.detail-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:22px}.stack{display:grid;gap:20px;align-content:start}.preserve{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:18px;font-size:13px}.meta dt{color:var(--muted);font-size:11px;margin-bottom:7px}.meta dd{margin:0;overflow-wrap:anywhere}.messages{max-height:400px;overflow:auto;display:grid;gap:12px;margin:18px 0}.message{background:var(--raised);padding:16px;border-radius:16px;max-width:95%}.message.mine{background:var(--accent-soft);margin-left:auto}.message.internal{border:1px dashed var(--warning-ink)}.message p{margin:7px 0 0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.message-meta{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:11px}.file-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:13px}.file-row a{overflow-wrap:anywhere}.file-row small{font-size:11px;color:var(--muted)}.timeline{list-style:none;padding:0;margin:0}.timeline li{border-left:2px solid var(--line);padding:0 0 18px 16px;font-size:13px;line-height:1.6}.timeline time{display:block;color:var(--muted);font-size:11px}.chat-shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}.chat-window{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:480px}.chat-head{display:flex;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--line)}.chat-content{padding:22px;flex:1;max-height:440px;min-height:280px;overflow:auto;background:var(--bg)}.bot-message{max-width:88%;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--paper);margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}.bot-message.user{margin-left:auto;background:var(--raised)}.chat-controls{border-top:1px solid var(--line);padding:18px}.bot-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bot-buttons button{border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--paper);color:var(--ink);font-size:12px}.chat-input{display:flex;gap:10px}.chat-input input{flex:1;min-width:0}.checklist{list-style:none;padding:0}.checklist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.65}.checks-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.check-symbol{font-weight:600}dialog{background:var(--paper);color:var(--ink);width:calc(100% - 32px);max-width:580px;max-height:calc(100svh - 32px);border:1px solid var(--line);border-radius:26px;padding:0;box-shadow:0 24px 90px #0005}dialog::backdrop{background:#0008;backdrop-filter:blur(5px)}.dialog-body{padding:32px}.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.role-card{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:left}.role-card:hover{background:var(--raised)}.role-card b{display:block;font-size:14px;margin-bottom:8px}.role-card span{font-size:12px;line-height:1.6;color:var(--muted)}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);max-width:90vw;background:var(--primary);color:var(--on-primary);border-radius:16px;padding:16px 22px;font-size:13px;box-shadow:var(--shadow);z-index:50}.toast.error{background:var(--paper);color:var(--danger);border:1px solid var(--danger)}.loading{padding:60px 20px;text-align:center;color:var(--muted)}.auth-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}.text-button{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:10px 0}.account-card{max-width:740px}.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:25px 0}.app-promo{display:flex;justify-content:space-between;gap:25px;margin:30px 0}.money-stats .stat{display:block}.money-stats .stat b{display:block;margin-top:10px;overflow-wrap:anywhere}.update-banner{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:20px 36px 0;padding:18px;background:var(--raised);border:1px solid var(--line);border-radius:16px;font-size:13px}.help-grid{margin-top:24px}.help-grid p{font-size:14px;color:var(--muted)}.telegram-card{display:flex;align-items:center;gap:25px;margin-bottom:24px;padding:32px}.telegram-card p{max-width:650px;font-size:14px;color:var(--muted)}.telegram-card h2{margin:8px 0 15px}.telegram-card .button{flex-shrink:0;margin-left:auto}.telegram-symbol{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--raised);flex-shrink:0}.telegram-symbol svg{width:30px;height:30px}.simulator-panel>summary{padding:18px 0;cursor:pointer;color:var(--muted)}.portfolio-sample{height:160px;display:grid;place-items:center;background:var(--raised);color:var(--muted);border-radius:16px;font-size:32px;margin-bottom:20px}
+/* Shared circular mark. No external fonts or image requests. */
+.project-orb{width:208px;height:208px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,var(--orb-top),var(--orb-bottom));border:1px solid var(--line);box-shadow:0 0 68px var(--orb-shadow),inset 0 1px 1px #ffffff0d;color:var(--ink);flex-shrink:0}.orb-number{font-size:125px;font-weight:300;letter-spacing:-.09em;line-height:.95;padding-right:.09em}.orb-label{font-size:8px;font-weight:400;letter-spacing:.55em;padding-left:.55em;color:var(--muted)}.dashboard-greeting{margin:0 0 26px}.dashboard-greeting h1{font-size:28px;margin:0}.dashboard-overview{display:flex;flex-direction:column;align-items:center;text-align:center;gap:25px;padding:28px 0 30px}.dashboard-overview .project-orb{width:178px;height:178px}.dashboard-overview .orb-number{font-size:106px}.dashboard-count{color:var(--muted);font-size:13px}.dashboard-count strong{display:block;color:var(--ink);font-size:33px;line-height:1.5;font-weight:400}.dashboard-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 35px}.dashboard-actions a{display:flex;align-items:center;gap:12px;padding:21px 18px;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;font-size:14px;box-shadow:var(--shadow)}.dashboard-actions a:hover{background:var(--raised)}.dashboard-actions .action-icon{font-size:20px}
+/* Public page */
+.public-mode .layout{display:block}.public-mode .workspace{display:contents}.public-mode .sidebar{position:sticky;top:0;z-index:30;min-height:var(--public-header);display:flex;flex-direction:row;align-items:center;gap:20px;padding:16px max(30px,calc((100% - 1120px)/2));border-right:0;border-bottom:1px solid var(--line);background:var(--header);backdrop-filter:blur(18px)}.public-mode .nav-caption,.public-mode .sidebar-foot,.public-mode .topbar,.public-mode .network{display:none}.public-mode .brand{flex-shrink:0}.public-mode .brand small{display:none}.public-mode #navigation{display:flex;flex:1;justify-content:center;gap:1px;align-items:center;margin:0}.public-mode .nav-link{font-size:12px;padding:10px 9px;white-space:nowrap}.public-mode .nav-icon{display:none}.public-mode .nav-link.active{background:transparent;color:var(--ink)}.public-mode #install{display:none}.public-mode .toolbar{gap:10px;flex-shrink:0}.public-mode main{max-width:1200px}.public-mode[data-view="home"] main{max-width:none;padding:0}.public-mode footer{max-width:1120px;margin:auto;padding:28px 0}.public-mode .update-banner{max-width:1120px;margin:16px auto}.landing13-hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-height:min(820px,calc(100svh - var(--public-header)));padding:70px 24px 85px}.hero13-center{display:flex;flex-direction:column;align-items:center}.hero13-center h1{font-size:clamp(34px,4.2vw,58px);font-weight:600;letter-spacing:-.055em;line-height:1.07;margin:38px 0 18px}.hero13-center h1 span{display:block;color:var(--muted);font-weight:400}.hero13-intro{max-width:470px;margin:0 auto 26px;font-size:15px;line-height:1.7;color:var(--muted)}.hero13-center .buttons{justify-content:center}.page-section{max-width:1120px;margin:auto;padding:88px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--public-header) + 16px)}.page-section .section-head{align-items:flex-end;margin:0 0 32px}.page-section h2{font-size:clamp(29px,3.2vw,42px);letter-spacing:-.045em;margin:0}.page-section .section-intro{font-size:14px;color:var(--muted);max-width:580px;margin:18px 0 0;line-height:1.7}.page-section .eyebrow{font-size:10px;letter-spacing:.22em;margin-bottom:18px}.page-section .section-head .button{flex-shrink:0}.process-list{list-style:none;padding:0;margin:38px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.process-list li{border-left:1px solid var(--line);padding:5px 0 8px 24px}.process-index{display:block;font-size:11px;color:var(--muted);margin-bottom:20px}.process-list h3{font-size:18px;margin-bottom:12px}.process-list p{font-size:14px;color:var(--muted);margin:0}.price-list{margin:35px 0 20px}.price-row{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:25px 0}.price-row:last-child{border-bottom:1px solid var(--line)}.price-row dt{font-size:16px;font-weight:500}.price-row dd{margin:0;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}.price-note{color:var(--muted);font-size:13px;max-width:620px;line-height:1.7}.app-feature{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:48px;background:var(--paper);border:1px solid var(--line);border-radius:28px}.app-feature p{max-width:500px;color:var(--muted);font-size:14px;line-height:1.8;margin:20px 0 26px}.app-graphic{min-width:155px;display:grid;place-items:center}.mini-phone{width:132px;height:238px;background:var(--bg);border:3px solid var(--line);border-radius:28px;display:flex;align-items:center;flex-direction:column;padding:12px;box-shadow:var(--shadow)}.phone-speaker{width:36px;height:5px;background:var(--raised);border-radius:10px}.phone-logo{display:grid;place-items:center;width:62px;height:62px;margin:35px 0 23px;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-size:37px;font-weight:300;letter-spacing:-.08em;padding-right:.08em;box-shadow:0 0 25px var(--orb-shadow)}.phone-line{width:68px;height:5px;border-radius:6px;background:var(--line);margin-bottom:8px}.phone-line.short{width:45px}.phone-button{width:70px;height:20px;border-radius:99px;background:var(--primary);margin-top:16px}.referral-rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.referral-rates>div{border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:28px}.referral-rates strong{display:block;font-size:48px;letter-spacing:-.045em;font-weight:400;margin-bottom:9px}.referral-rates span{color:var(--muted);font-size:13px}
+@media(max-width:1200px){.page-section{margin-left:30px;margin-right:30px}.public-mode footer{margin:0 30px}.public-mode .sidebar{gap:12px}.public-mode .brand>span:last-child{display:none}.public-mode .nav-link{padding-left:7px;padding-right:7px}.network{display:none}.toolbar #install{display:none}.form-layout{grid-template-columns:1fr}.form-layout>aside{display:none}.detail-grid{grid-template-columns:1fr}.dashboard-actions{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){:root{--sidebar:194px}.sidebar{padding:26px 14px}main,.topbar{padding-left:24px;padding-right:24px}.hero{grid-template-columns:1fr}.hero-side{flex-direction:row;align-items:center}.theme-control svg{display:none}.toolbar{gap:8px}.theme-control select{width:118px}.chat-shell{grid-template-columns:1fr}.chat-shell>aside{display:none}.public-mode #navigation{justify-content:flex-start;overflow-x:auto}.public-mode .sidebar{flex-wrap:wrap;gap:10px}.public-mode .brand>span:last-child{display:block}.public-mode .toolbar{margin-left:auto}.public-mode #navigation{order:3;flex-basis:100%;width:100%}:root{--public-header:124px}.landing13-hero{min-height:680px}}
+@media(max-width:760px){.layout{display:block}.sidebar{padding:16px 20px;border-right:0;border-bottom:1px solid var(--line)}.brand small,.nav-caption,.sidebar-foot{display:none}.brand{font-size:15px}.brand-mark{width:34px;height:34px;font-size:21px}.topbar{padding:16px 20px;min-height:75px}.topbar>div:first-child{display:none}.toolbar{margin-left:auto;flex-wrap:wrap}.profile{max-width:140px;min-height:42px;font-size:12px}.theme-control select{font-size:12px;min-height:42px;width:125px}.public-mode .theme-control select{width:122px}.eyebrow{font-size:10px}main{padding:28px 20px}.card{padding:22px}.form-card{padding:23px}.form-two{grid-template-columns:1fr;gap:0}.page-heading h1{font-size:31px}.page-heading{flex-wrap:wrap}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{display:block;padding:17px 12px}.stat span{display:block;font-size:11px;margin-bottom:10px}.stat b{font-size:24px}.section-head h2{font-size:22px}.section-head a{font-size:12px}.order-row.header{display:none}.orders{background:transparent;border:0;box-shadow:none;display:grid;gap:12px;overflow:visible}.order-row{grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--paper);box-shadow:var(--shadow);gap:12px}.order-row:last-child{border-bottom:1px solid var(--line)}.order-row .code-pill{grid-column:1;grid-row:2}.order-row>span:nth-child(2){grid-column:1;grid-row:1}.order-row>span:nth-child(3){grid-column:2;grid-row:1;align-self:start}.order-row .date-cell{grid-column:2;grid-row:2;font-size:11px;text-align:right}.order-title{font-size:15px}.order-sub{font-size:12px}.badge{font-size:10px;padding:6px 10px}.filterbar{flex-wrap:wrap}.filterbar select{width:145px}.meta{gap:16px}.message-meta{flex-wrap:wrap;gap:5px}.checklist,.preserve{font-size:13px}.checks-grid{grid-template-columns:1fr}.dialog-body{padding:25px}.login-grid{grid-template-columns:1fr}.role-card{padding:18px}.chat-input{flex-wrap:wrap}.chat-input .button{flex-shrink:0}.chat-content{padding:17px}.file-row{flex-wrap:wrap}.account-actions{grid-template-columns:1fr}.telegram-card{flex-direction:column;align-items:flex-start;gap:18px}.telegram-card .button{margin-left:0}.update-banner{margin:15px 20px 0;flex-direction:column;align-items:flex-start}.app-promo{flex-direction:column}.dashboard-greeting h1{font-size:26px}.dashboard-overview{padding:25px 0;gap:24px}.dashboard-actions{gap:10px}.dashboard-actions a{padding:21px 17px;font-size:14px}.public-mode .sidebar{padding:13px 20px 8px;min-height:var(--public-header)}.public-mode .nav-link{padding:9px 11px;font-size:12px}.public-mode .nav-link:first-child{padding-left:0}.public-mode #navigation{gap:2px;scrollbar-width:none}.public-mode #navigation::-webkit-scrollbar{display:none}.public-mode main{padding:28px 20px}.public-mode[data-view="home"] main{padding:0}.landing13-hero{padding:56px 22px 64px;min-height:calc(100svh - var(--public-header))}.project-orb{width:168px;height:168px;gap:11px}.orb-number{font-size:104px}.orb-label{font-size:7px}.hero13-center h1{font-size:38px;margin-top:32px}.hero13-intro{font-size:14px;max-width:330px}.hero13-center .buttons{gap:10px}.hero13-center .button{font-size:13px;padding:12px 19px}.page-section{margin:0 20px;padding:60px 0}.page-section .section-head{flex-wrap:wrap;align-items:flex-start;gap:20px;margin-bottom:26px}.page-section h2{font-size:31px}.page-section .section-intro{font-size:14px}.service-card{min-height:220px;padding:24px}.process-list{grid-template-columns:1fr;gap:25px;margin-top:30px}.process-list li{padding:0 0 0 21px}.process-index{margin-bottom:12px}.process-list h3{font-size:18px}.price-row{padding:22px 0}.price-row dt{font-size:15px}.price-row dd{font-size:16px}.app-feature{padding:28px 24px;gap:20px;align-items:flex-start}.app-feature h2{font-size:28px}.app-graphic{min-width:75px}.mini-phone{width:76px;height:148px;border-width:2px;border-radius:18px;padding:8px}.phone-logo{width:39px;height:39px;font-size:25px;margin:19px 0 15px}.phone-line{width:42px;height:4px;margin-bottom:6px}.phone-line.short{width:28px}.phone-button{width:43px;height:14px;margin-top:10px}.phone-speaker{width:23px;height:4px}.referral-rates{gap:8px}.referral-rates>div{padding:20px 13px;border-radius:17px}.referral-rates strong{font-size:35px}.referral-rates span{font-size:12px}.public-mode footer{margin:0 20px;font-size:12px;padding:25px 0}.public-mode .update-banner{margin:15px 20px}.accounts-mode:not(.public-mode) .topbar{border-bottom:0;padding-top:12px;padding-bottom:0}.accounts-mode:not(.public-mode) #navigation{position:fixed;inset:auto 0 0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:9px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--header);backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:40}.accounts-mode:not(.public-mode) #navigation .nav-link{display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 3px;min-height:52px;font-size:10px;white-space:nowrap}.accounts-mode:not(.public-mode) #navigation .nav-link:is([href="#home"],[href="#orders"],[href="#account"]),.accounts-mode[data-role="client"] #navigation .nav-link[href="#new"],.accounts-mode[data-role="admin"] #navigation .nav-link[href="#referral-admin"],.accounts-mode[data-role="specialist"] #navigation .nav-link[href="#bots"]{display:flex}.accounts-mode:not(.public-mode) footer{padding:25px 20px calc(115px + env(safe-area-inset-bottom))}.accounts-mode:not(.public-mode) .toast{bottom:100px}}
+@media(max-width:380px){.public-mode .brand>span:last-child{display:none}.public-mode .toolbar{gap:6px}.public-mode .theme-control select{width:118px}.public-mode .profile{padding-left:13px;padding-right:13px}.app-graphic{display:none}.hero13-center h1{font-size:33px}.order-row{gap:10px;padding:17px}.badge{font-size:9px;padding:6px 8px}.price-row{gap:10px}.dashboard-actions a{padding:18px 13px}.meta{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.service-card:hover{transform:none}}
+
+/* Philosophy: user-approved Qwen wording, fully readable in both themes. */
+.philosophy-section{text-align:center;padding-top:100px;padding-bottom:100px}
+.philosophy-section .philosophy-heading{font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 30px;line-height:1.5}
+.philosophy-text{max-width:920px;margin:0 auto;font-size:clamp(27px,3.7vw,47px);font-weight:500;line-height:1.3;letter-spacing:-.035em;color:var(--ink);text-wrap:pretty}
+@media(max-width:760px){.philosophy-section{padding-top:70px;padding-bottom:70px}.philosophy-section .philosophy-heading{margin-bottom:25px}.philosophy-text{font-size:clamp(26px,6.7vw,36px);line-height:1.38;letter-spacing:-.025em}}
+
+.review-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:12px 24px;background:var(--raised);font-size:12px;color:var(--muted)}.review-tools select{width:auto;font-size:13px;min-height:40px;padding:8px 12px}.review-tools label{display:flex;align-items:center;gap:12px}.accounts-mode:not(.public-mode) #navigation{position:static;display:flex;flex-direction:column;padding:0;background:none;border:0}.accounts-mode:not(.public-mode) #navigation .nav-link{display:flex;font-size:13px}.accounts-mode:not(.public-mode) .sidebar{gap:18px}#preview-note{font-size:12px}@media(max-width:760px){.accounts-mode:not(.public-mode) #navigation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.accounts-mode:not(.public-mode) #navigation .nav-link{font-size:11px;white-space:normal}.review-tools{padding:12px 20px}.accounts-mode:not(.public-mode) footer{padding-bottom:25px}.public-mode .sidebar{top:0}}
+.school-entry{margin:16px 0}.school-entry a{display:inline-block;padding:8px 4px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+</style><meta name="robots" content="noindex,nofollow">
+</head><body class="accounts-mode public-mode" data-role="client" data-view="home"><div class="review-tools"><span id="preview-note">Пример кабинета · учебные заявки сохраняются на время просмотра</span><label>Экран<select id="review-screen"><option value="publicHome">Сайт</option><option value="study">Учебная консультация</option><option value="dashboard">Кабинет</option><option value="application">Новая заявка</option><option value="ordersView">Заявки</option></select></label></div><div class="layout"><aside class="sidebar"><a class="brand" href="#review/publicHome"><span class="brand-mark">13</span><span>Проект 13</span></a><nav id="navigation" aria-label="Разделы"></nav><div class="toolbar"><label class="theme-control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg><select data-theme-select aria-label="Тема оформления"><option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label><a class="profile" href="#review/dashboard">Кабинет</a></div></aside><div class="workspace"><header class="topbar"><span class="eyebrow">ПРОЕКТ 13</span></header><main id="main"><section class="landing13-hero" id="landing-start"><div class="hero13-center"><div class="project-orb" aria-hidden="true"><span class="orb-number">13</span><span class="orb-label">ПРОЕКТ</span></div><h1>Помощь в учёбе.<span>По вашему предмету.</span></h1><p class="hero13-intro">Разберите задание, обсудите проект или задайте вопрос преподавателю.</p><div class="buttons"><a class="button" href="#new">Обсудить задачу</a><a class="button secondary" href="#landing-services">Смотреть услуги</a></div><section class="study-home"><h2>Где вы учитесь?</h2><div class="study-home-links"><a href="#study/school"><strong>Школа</strong><span>Домашнее задание, сложная тема или школьный проект.</span></a><a href="#study/college"><strong>СУЗ</strong><span>Среднее учебное заведение. Практические задания, чертежи и отчёты по практике.</span></a><a href="#study/university"><strong>ВУЗ</strong><span>Высшее учебное заведение. Предмет, расчёт, курсовая или подготовка к защите.</span></a></div></section></div></section>
+<section class="page-section landing-services" id="landing-services"><div class="section-head"><div><span class="eyebrow">01 / УСЛУГИ</span><h2>С чем нужна помощь?</h2><p class="section-intro">Консультации, расчёты и оформление. Уточним объём, стоимость и срок до начала работы.</p></div><a class="button" href="#new">Оставить заявку <span aria-hidden="true">↗</span></a></div><div class="grid service-grid"><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">∑</span><span class="service-number">01</span></div><h3>Инженерные расчёты</h3><p>Разбор метода и проверка собственного расчёта.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/engineering_review" aria-label="Заявка: Инженерные расчёты">↗</a></div></article><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">⌗</span><span class="service-number">02</span></div><h3>Чертежи и CAD</h3><p>Обратная связь по геометрии и оформлению чертежа.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/cad_review" aria-label="Заявка: Чертежи и CAD">↗</a></div></article><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">↗</span><span class="service-number">03</span></div><h3>Надёжность</h3><p>Разбор модели отказов и восстановления.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/reliability_review" aria-label="Заявка: Надёжность">↗</a></div></article><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">₽</span><span class="service-number">04</span></div><h3>Нефтегазовая экономика</h3><p>Разбор экономической модели проекта.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/oil_gas_economics" aria-label="Заявка: Нефтегазовая экономика">↗</a></div></article><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">¶</span><span class="service-number">05</span></div><h3>Оформление материалов</h3><p>Структура, формулы, таблицы и требования к оформлению.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/document_format" aria-label="Заявка: Оформление материалов">↗</a></div></article><article class="card service-card"><div class="service-top"><span class="service-symbol" aria-hidden="true">▤</span><span class="service-number">06</span></div><h3>Подготовка к печати</h3><p>Согласование параметров печатного комплекта.</p><div class="card-bottom"><span>Обсудим задачу и стоимость</span><a class="link-arrow" href="#new/print" aria-label="Заявка: Подготовка к печати">↗</a></div></article></div></section>
+<section class="page-section process-section" id="landing-process"><div class="section-head"><div><span class="eyebrow">02 / ПРОЦЕСС</span><h2>Как работаем</h2></div></div><ol class="process-list"><li><span class="process-index" aria-hidden="true">01</span><h3>Расскажи о задаче</h3><p>Добавь вопрос, пример, методичку или свои материалы.</p></li><li><span class="process-index" aria-hidden="true">02</span><h3>Согласуем детали</h3><p>Уточним объём работы, срок и стоимость в переписке.</p></li><li><span class="process-index" aria-hidden="true">03</span><h3>Всё остаётся в кабинете</h3><p>В одной карточке — статус, переписка и версии файлов.</p></li></ol></section>
+<section class="page-section philosophy-section" id="landing-philosophy" aria-labelledby="philosophy-heading"><h2 class="philosophy-heading" id="philosophy-heading">Манифест</h2><p class="philosophy-text">Мы убрали всё лишнее, чтобы осталось главное. Технологии не должны требовать внимания — они должны его заслуживать. Тринадцать — не число. Это стандарт.</p></section>
+<section class="page-section" id="landing-prices"><div class="section-head"><div><span class="eyebrow">СТОИМОСТЬ</span><h2>Начнём с вашей задачи.</h2><p class="section-intro">Ориентиры по стоимости. Точную сумму и состав работы согласуем после просмотра задания.</p></div></div><dl class="price-list"><div class="price-row"><dt>Реферат</dt><dd>от 1 500 ₽</dd></div><div class="price-row"><dt>Курсовая работа</dt><dd>от 3 500 ₽</dd></div></dl><p class="price-note">Стоимость расчётов, чертежей и других задач определяем по исходным материалам, требованиям и сроку.</p><a class="button secondary" href="#new">Обсудить стоимость ↗</a></section>
+<section class="page-section app-section" id="landing-app"><div class="app-feature"><div><span class="eyebrow">03 / ПРИЛОЖЕНИЕ</span><h2>Кабинет всегда<br>под рукой.</h2><p>Добавь значок «Проекта 13» из браузера на iPhone, Android или компьютер. На всех устройствах — один аккаунт.</p><button class="button secondary" data-action="install">Как установить <span aria-hidden="true">↗</span></button></div><div class="app-graphic" aria-hidden="true"><div class="mini-phone"><span class="phone-speaker"></span><span class="phone-logo">13</span><span class="phone-line"></span><span class="phone-line short"></span><span class="phone-button"></span></div></div></div></section>
+<section class="page-section referral-section" id="landing-referrals"><div class="section-head"><div><span class="eyebrow">04 / ПАРТНЁРАМ</span><h2>Пригласи друга</h2><p class="section-intro">Личная ссылка и история начислений — в кабинете. Проценты считаются с оплаченных заказов.</p></div><a class="button secondary" href="#referrals">Партнёрская программа <span aria-hidden="true">↗</span></a></div><div class="referral-rates"><div><strong>7%</strong><span>1-я линия</span></div><div><strong>5%</strong><span>2-я линия</span></div><div><strong>3%</strong><span>3-я линия</span></div></div></section>
+<section class="page-section telegram-section" id="landing-telegram"><div class="section-head"><div><span class="eyebrow">05 / TELEGRAM</span><h2>Наш бот</h2></div></div><section class="card telegram-card"><div class="telegram-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m7 22 32-12-6 29-11-9-6 5 2-11 14-9-18 7 7 4" fill="currentColor"/></svg></div><div><span class="eyebrow">НА СВЯЗИ В TELEGRAM</span><h2>Привычный чат.<br>Наш помощник рядом.</h2><p>Наш бот — <b>@Proekt13_bot</b>. Для работы с заявками и материалами сайта используй личный кабинет.</p><p class="small-text muted">После привязки Telegram новые учебные заявки появляются здесь под тем же номером. История прежних заказов доступна в боте.</p></div><a class="button secondary" href="https://t.me/Proekt13_bot" target="_blank" rel="noopener noreferrer">Открыть бота <span aria-hidden="true">↗</span></a></section></section></main><footer>Проект 13 · консультации, расчёты и учебные материалы</footer></div></div><!-- unified:assets-start -->
+<style id="study-style">.school-page{margin:0;background:#f5f6fa;color:#171a24;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.school-page[data-theme="dark"],html[data-theme="dark"] .school-page{background:#101218;color:#eef0f8}
+.school-page .school-header,.school-page .school-shell{max-width:1110px;margin:auto;padding:0 clamp(14px,4vw,58px)}
+.school-page .school-header{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #838a9e66}
+.school-page .school-header a,.school-page .school-header b{color:inherit;font-size:15px;font-weight:650}
+.school-page .school-header select{background:transparent;color:inherit;border:1px solid #80859b80;padding:8px 12px;border-radius:18px;font:inherit;font-size:14px}
+.school-page .school-shell{padding-bottom:44px}
+.sch{--sp-bg:#f5f6fa;--sp-surface:#fff;--sp-paper:#fffefa;--sp-ink:#171a24;--sp-mid:#4f5568;--sp-line:#d3d7e2;--sp-blue:#294dc2;--sp-on:#fff;--sp-wash:#eaf0ff;--sp-grid:#7f9dd420;--sp-margin:#bf5a556a;--sp-green:#126447;--sp-goodbg:#e2f4eb;--sp-red:#a03935;--sp-shadow:0 18px 42px -32px #202b51a8;--sp-stage:#243e8c;--sp-stage-text:#f6f8ff;color:var(--sp-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5;text-align:left;max-width:1160px;margin:auto;container-type:inline-size}
+html[data-theme="dark"] .sch{--sp-bg:#101218;--sp-surface:#191d26;--sp-paper:#1c2028;--sp-ink:#f2f3f8;--sp-mid:#b3bacc;--sp-line:#424a59;--sp-blue:#adc0ff;--sp-on:#101a3b;--sp-wash:#273249;--sp-grid:#b3c6ef12;--sp-margin:#ef8c826e;--sp-green:#9addbc;--sp-goodbg:#213c34;--sp-red:#ffb5ae;--sp-shadow:0 18px 42px -30px #0009;--sp-stage:#22366f}
+.sch *,.sch *::before,.sch *::after{box-sizing:border-box}
+.sch [hidden]{display:none!important}
+.sch :is(h1,h2,h3,h4,p,ol,ul){margin:0}.sch h1,.sch h2,.sch h3,.sch h4{color:var(--sp-ink);line-height:1.14;letter-spacing:-.035em;font-family:inherit;font-weight:690}.sch h2{font-size:clamp(25px,3.2vw,38px)}.sch h3{font-size:21px}.sch h4{font-size:17px}
+.sch :is(button,input,textarea,select){font:inherit}.sch button,.sch select,.sch summary{cursor:pointer}
+.sch :is(button,summary,input,textarea,select):focus-visible,.school-header :focus-visible{outline:3px solid var(--sp-blue,#447dff);outline-offset:3px}
+.sch button{border:0;background:transparent;color:inherit;padding:0;text-align:inherit}
+.sch select,.sch input,.sch textarea{background:var(--sp-surface);color:var(--sp-ink);border:1px solid var(--sp-line);border-radius:10px;padding:10px 12px;width:100%;line-height:1.4;min-height:44px}.sch textarea{resize:vertical;min-height:100px}
+.sch :is(small,.s13-meta){font-size:14px;color:var(--sp-mid)}
+.sch .s13-kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sp-mid)}
+.sch .s13-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(310px,.95fr);align-items:stretch;gap:clamp(20px,4%,52px);padding:clamp(22px,4vw,52px) 0 25px}
+.sch .s13-title{font-size:clamp(46px,6.3vw,82px);font-weight:670;letter-spacing:-.073em;line-height:.95;margin:10px 0 15px;color:var(--sp-ink)}
+.sch .s13-title span{color:var(--sp-blue)}.sch .s13-intro{max-width:36ch;font-size:clamp(17px,1.6vw,21px);color:var(--sp-mid);line-height:1.45}
+.sch .s13-quota{margin-top:22px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:630;color:var(--sp-ink)}.sch .s13-dots{display:inline-flex;gap:4px}.sch .s13-dots i{width:16px;height:9px;display:block;border:1px solid var(--sp-blue);border-radius:2px;transform:skew(-14deg)}.sch .s13-dots i.filled{background:var(--sp-blue)}
+.sch .s13-cover{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background-color:var(--sp-stage);color:var(--sp-stage-text);padding:17px 20px 19px;box-shadow:var(--sp-shadow);align-self:center;background-image:linear-gradient(90deg,#d2ddff0e 1px,transparent 1px),linear-gradient(#d2ddff0e 1px,transparent 1px),radial-gradient(120% 150% at 100% 0%,#738ff052,transparent 70%);background-size:21px 21px,21px 21px,100% 100%}
+.sch .s13-cover-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sch .s13-cover-head p{font-size:17px;font-weight:580;color:var(--sp-stage-text)}.sch .s13-index{font-family:Georgia,"Times New Roman",serif;font-size:46px;letter-spacing:-.11em;line-height:1;white-space:nowrap;color:#fff}.sch .s13-index sup{font-size:.47em;vertical-align:super;margin-left:.14em;letter-spacing:-.03em}
+.sch .s13-grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sch .s13-grades button{border:1px solid #c8d6ff55;border-radius:7px;color:#f6f7ff;min-height:44px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;background:#1627454d}
+.sch .s13-grades button:hover{background:#4c65a8}.sch .s13-grades button[aria-pressed="true"]{background:#f6f8ff;border-color:#f6f8ff;color:#172758}.sch .s13-cover :focus-visible{outline-color:white}
+.sch .s13-sections{display:flex;gap:clamp(12px,3vw,32px);border-bottom:1px solid var(--sp-line);margin:0 0 22px;flex-wrap:wrap;row-gap:0}
+.sch .s13-sections button{padding:10px 0 11px;border:0;border-bottom:3px solid transparent;color:var(--sp-mid);font-size:clamp(15px,1.7vw,18px);font-weight:590;min-height:44px;border-radius:0}
+.sch .s13-sections button[aria-pressed="true"]{color:var(--sp-ink);border-bottom-color:var(--sp-blue)}
+.sch .s13-setting{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sch .s13-field{display:grid;gap:5px;font-weight:600;color:var(--sp-ink);font-size:15px}.sch .s13-field select{font-weight:500;min-width:170px}
+.sch .s13-mode{display:inline-flex;max-width:100%;gap:3px;border:1px solid var(--sp-line);border-radius:11px;padding:3px;background:var(--sp-bg);width:fit-content;align-items:stretch}
+.sch .s13-mode button{padding:7px 13px;border-radius:8px;color:var(--sp-mid);font-size:14px;font-weight:600;min-height:38px;text-align:center}
+.sch .s13-mode button[aria-pressed="true"]{background:var(--sp-surface);color:var(--sp-ink);box-shadow:0 1px 4px #10172828}
+.sch .s13-work{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(208px,.76fr);gap:14px;align-items:start}
+.sch .s13-notebook,.sch .s13-chat{border:1px solid var(--sp-line);border-radius:16px;min-width:0;box-shadow:var(--sp-shadow);background:var(--sp-paper);padding:clamp(22px,3.3vw,40px) clamp(18px,3vw,35px) 24px;position:relative;isolation:isolate}
+.sch .s13-notebook{padding-left:clamp(30px,4.4vw,55px);background-image:linear-gradient(var(--sp-grid) 1px,transparent 1px),linear-gradient(90deg,var(--sp-grid) 1px,transparent 1px);background-size:21px 21px}
+.sch .s13-notebook::before{content:"";position:absolute;left:clamp(15px,2.2vw,27px);top:0;bottom:0;border-left:1px solid var(--sp-margin);z-index:-1}
+.sch .s13-problem{font-size:clamp(20px,2.35vw,31px);font-weight:560;line-height:1.33;letter-spacing:-.025em;margin:14px 0 20px;overflow-wrap:anywhere}
+.sch .s13-problem.formula{font:500 clamp(35px,5.2vw,64px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:var(--sp-blue);margin:18px 0 22px}
+.sch .s13-toolrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sch .s13-btn{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border-radius:11px;border:1px solid var(--sp-line);background:var(--sp-surface);color:var(--sp-ink);padding:9px 15px;text-align:center;font-size:15px;line-height:1.35;font-weight:620}
+.sch .s13-btn.primary{background:var(--sp-blue);border-color:var(--sp-blue);color:var(--sp-on)}.sch .s13-btn:hover:enabled{box-shadow:0 0 0 1px var(--sp-blue)}.sch .s13-btn:disabled{opacity:.65;cursor:default}
+.sch .s13-hint,.sch .s13-result,.sch .s13-check,.sch .s13-answer{margin:16px 0 0}
+.sch .s13-hint p,.sch .s13-aside p,.sch .s13-lead,.sch .s13-tip{color:var(--sp-mid)}.sch .s13-hint b{color:var(--sp-blue)}
+.sch .s13-steps{padding:0;list-style:none;counter-reset:schoolstep}.sch .s13-steps li{counter-increment:schoolstep;display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:baseline;padding:7px 0}.sch .s13-steps li:before{content:counter(schoolstep,decimal-leading-zero);font:600 13px ui-monospace,monospace;color:var(--sp-blue)}
+.sch .s13-answer{font-weight:670;border-top:1px solid var(--sp-line);padding-top:13px;color:var(--sp-blue)}
+.sch .s13-check{border:1px solid var(--sp-line);background:var(--sp-surface);border-radius:12px;padding:14px}.sch .s13-check p{margin:6px 0 10px}
+.sch .s13-choice{min-height:44px;border:1px solid var(--sp-line);border-radius:8px;padding:7px 12px;background:var(--sp-surface);font-size:15px}.sch .s13-choice[aria-pressed=true]{border-color:var(--sp-blue);background:var(--sp-wash)}.sch .s13-feedback{font-size:15px;color:var(--sp-mid);line-height:1.45;margin-top:12px}.sch .s13-feedback.good{color:var(--sp-green)}
+.sch .s13-chat{background:var(--sp-wash)}.sch .s13-dialog-heading{color:var(--sp-mid);font-size:14px;margin-bottom:12px;font-weight:600}
+.sch .s13-msg{max-width:94%;width:fit-content;border-radius:14px 14px 14px 3px;background:var(--sp-surface);border:1px solid var(--sp-line);padding:12px 15px;margin:8px 0}.sch .s13-msg.me{margin-left:auto;background:var(--sp-blue);color:var(--sp-on);border-color:transparent;border-radius:14px 14px 3px}.sch .s13-chat .s13-toolrow{margin-top:13px}
+.sch .s13-aside,.sch .s13-box{border:1px solid var(--sp-line);border-radius:16px;background:var(--sp-surface);padding:clamp(16px,2.2vw,24px);min-width:0}
+.sch .s13-aside h3{margin:5px 0 9px}.sch .s13-aside p+p{margin-top:9px}.sch .s13-link{color:var(--sp-blue);font-weight:600;font-size:15px;padding:9px 0;text-decoration:underline;text-underline-offset:3px;min-height:42px}
+.sch .s13-history{display:grid;gap:4px;margin-top:8px}.sch .s13-history button{text-align:left;color:var(--sp-blue);text-decoration:underline;text-underline-offset:3px;min-height:36px}
+.sch .s13-aside hr{margin:18px 0;border:0;border-top:1px solid var(--sp-line)}
+.sch .s13-compose{margin-top:16px;border:1px solid var(--sp-line);border-radius:14px;background:var(--sp-surface);padding:0 18px}
+.sch .s13-compose summary{font-weight:630;padding:13px 0;color:var(--sp-ink)}.sch .s13-compose form{display:grid;gap:12px;padding:2px 0 18px}.sch .s13-compose .s13-btn{justify-self:start}
+.sch .s13-tip{font-size:14px}.sch .s13-file input{font-size:14px}.sch .s13-file input::file-selector-button{border-radius:7px;border:1px solid var(--sp-line);background:var(--sp-bg);color:var(--sp-ink);padding:5px 9px;margin-right:10px}
+.sch .s13-sectionhead{max-width:690px;margin-bottom:19px}.sch .s13-sectionhead p{margin-top:8px;font-size:16px}
+.sch .s13-spread{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:14px}
+.sch .s13-diary{padding-left:clamp(30px,4.4vw,55px)}
+.sch .s13-diary h3{margin:7px 0 12px}.sch .s13-marks{display:grid;gap:0}.sch .s13-markrow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;gap:9px;border-bottom:1px dashed var(--sp-line)}.sch .s13-markrow select{width:70px;min-height:42px;font-size:18px;font-weight:640;color:var(--sp-blue);padding:4px 8px}
+.sch .s13-sign{display:flex;align-items:center;gap:9px;padding-top:12px;font-size:15px}.sch .s13-sign input{width:18px;min-height:18px;height:18px;accent-color:var(--sp-blue)}
+.sch .s13-award-state{font-size:14px;color:var(--sp-green);font-weight:680;margin-bottom:5px}.sch .s13-box p{margin:9px 0}.sch .s13-box .s13-field{margin:12px 0}
+.sch .s13-ticket{border-top:1px dashed var(--sp-line);padding-top:12px;margin-top:14px}.sch .s13-ticket strong{display:block;color:var(--sp-green);font-size:26px;letter-spacing:-.045em}
+.sch .s13-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sch .s13-plan{border:1px solid var(--sp-line);border-radius:13px;padding:15px 16px;background:var(--sp-surface)}.sch .s13-plan h3{font-size:19px}.sch .s13-plan small{display:block;margin-top:3px}.sch .s13-plan p{margin:8px 0 0;line-height:1.45;color:var(--sp-mid)}
+.sch .s13-note{border-left:3px solid var(--sp-blue);margin:14px 0 0;padding:4px 0 4px 12px;color:var(--sp-mid);font-size:15px}
+.sch .s13-foot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 0;border-top:1px solid var(--sp-line);padding-top:12px}
+.sch .s13-foot p{font-size:13px;color:var(--sp-mid)}.sch .s13-foot summary{color:var(--sp-mid);font-size:14px}.sch .s13-foot details p{margin-top:6px;max-width:55ch}
+.sch .s13-screen-reader{clip-path:inset(50%);height:1px;width:1px;overflow:hidden;position:absolute;white-space:nowrap}
+@container(max-width:720px){.sch .s13-work,.sch .s13-spread{grid-template-columns:1fr}.sch .s13-hero{grid-template-columns:minmax(0,1fr) minmax(250px,.95fr);gap:12px}.sch .s13-cover{padding:13px}.sch .s13-grades{gap:3px}.sch .s13-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:590px){.sch .s13-hero{grid-template-columns:1fr;padding:23px 0 14px;gap:16px}.sch .s13-title{font-size:48px}.sch .s13-cover{padding:12px 13px}.sch .s13-cover-head{margin-bottom:8px}.sch .s13-index{font-size:32px}.sch .s13-quota{margin-top:11px}.sch .s13-sections{gap:16px}.sch .s13-sections button{font-size:15px}.sch .s13-setting{align-items:flex-start}.sch .s13-plans{gap:7px}.sch .s13-plan{padding:12px}.sch .s13-intro{font-size:17px}}
+@container(max-width:375px){.sch .s13-sections{gap:10px}.sch .s13-sections button{font-size:14px}.sch .s13-plans{grid-template-columns:1fr}.sch .s13-grades button{min-height:42px}.sch .s13-problem.formula{font-size:34px}}
+@media(max-width:680px){.sch .s13-work,.sch .s13-spread,.sch .s13-hero{grid-template-columns:minmax(0,1fr)}}
+.study-hub{max-width:1120px;margin:0 auto;color:inherit;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.study-hub [hidden]{display:none!important}.study-heading h1{font-size:clamp(34px,5.4vw,66px);line-height:1.05;letter-spacing:-.055em;margin:.12em 0 .4em}.study-brand{font-weight:620;font-size:15px;margin:0;color:inherit}
+.study-levels,.study-home-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.study-levels button,.study-home-links a{display:block;text-align:left;white-space:normal;color:inherit;font:inherit;line-height:1.4;padding:17px 18px;border:1px solid #7b82955c;border-radius:16px;background:transparent;text-decoration:none;cursor:pointer}
+.study-levels strong,.study-home-links strong{display:block;font-size:clamp(20px,2vw,27px);letter-spacing:-.045em;font-weight:650}
+.study-levels span,.study-home-links span{display:block;margin-top:5px;font-size:15px;opacity:.84}
+.study-levels button[aria-pressed=true],.study-levels button:hover,.study-home-links a:hover{border-color:currentColor;background:#7f88a515}
+.study-actions{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 14px;border-bottom:1px solid #858ca345}
+.study-actions button,.study-case button,#study-back-ask{font:inherit;color:inherit;border:none;border-radius:0;background:transparent;padding:10px 0;cursor:pointer;min-height:44px}
+.study-actions button[aria-pressed=true]{border-bottom:2px solid currentColor;font-weight:650}
+.study-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px}
+.study-hub #study-form{display:grid;gap:13px;padding:clamp(16px,2.4vw,28px);border:1px solid #80889d54;border-radius:16px;max-width:780px}
+.study-hub #study-form h2,.study-hub #study-cases h2{font-size:clamp(23px,3vw,33px);margin:0 0 .3em;color:inherit;letter-spacing:-.035em}
+.study-hub #study-form .field{display:grid;gap:5px;margin:0;font-size:15px}
+.study-materials{min-width:0;margin:2px 0;padding:14px 16px 16px;border:1px solid #8292bd66;border-radius:12px;display:grid;gap:12px}
+.study-materials legend{padding:0 5px;font-weight:640}.study-materials[hidden]{display:none}
+.study-case-detail p{white-space:pre-line;overflow-wrap:anywhere}
+.study-hub #study-form :is(input,select,textarea){display:block;width:100%;border:1px solid #7c83985e;border-radius:9px;padding:10px 12px;color:inherit;background:transparent;font:inherit;min-height:43px}
+.study-hub #study-form select option{background:Canvas;color:CanvasText}.study-hub #study-form textarea{min-height:94px;resize:vertical}
+.study-hub #study-send{justify-self:start;border-radius:10px;border:1px solid transparent;padding:11px 20px;font:inherit;font-weight:640;background:#253e91;color:white;cursor:pointer}
+html[data-theme=dark] .study-hub #study-send{background:#b9c7ff;color:#182348}
+.study-note{font-size:14px;opacity:.85;margin:9px 0}.study-hub #study-response:empty{display:none}
+.study-case{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #8891a544}.study-case button,.study-case-detail h3{font-weight:620}.study-case button{text-decoration:underline;text-underline-offset:3px}
+.study-case-detail{padding:17px 19px;margin:12px 0;border:1px solid #8292bd66;border-radius:12px}
+.study-diary-example{margin-top:15px}.study-diary-example summary{padding:8px 0;cursor:pointer}
+.study-home{max-width:840px;margin:24px auto 0;text-align:left}.study-home h2{font-size:20px;text-align:center;margin:0 0 12px}
+.study-home-links a{padding:13px 16px}.study-home-links strong{font-size:21px}.study-home-links span{font-size:14px}
+@media(max-width:620px){.study-levels,.study-home-links{grid-template-columns:1fr;gap:6px}.study-levels button,.study-home-links a{padding:10px 14px}.study-levels strong,.study-home-links strong{font-size:19px}.study-levels span,.study-home-links span{margin:1px 0 0}.study-actions{gap:10px}}
+</style>
+<template id="study-template"><div class="study-hub" id="study-hub">
+<header class="study-heading"><p class="study-brand">Проект 13</p><h1>Где вы учитесь?</h1></header>
+<div class="study-levels" id="study-levels" role="group" aria-label="Уровень обучения"></div>
+<p id="study-mode-note" class="study-note" hidden></p>
+<section id="study-branch" hidden>
+  <nav class="study-actions" aria-label="Обращение и материалы"><button type="button" data-study-section="ask">Задать вопрос</button><button type="button" data-study-tutor aria-pressed="false" hidden>Индивидуальное репетиторство</button><button type="button" data-study-section="book" hidden>Тетрадь и дневник</button><button type="button" data-study-section="cases">Мои учебные заявки</button></nav>
+  <section id="study-ask"><form id="study-form" class="card form-card"><h2 id="study-form-title">Заявка на консультацию</h2>
+    <div id="study-fields" class="study-fields"></div>
+    <label class="field" id="study-subject-label"><span>Предмет</span><input name="subject" maxlength="100" required placeholder="Например, инженерная графика"></label>
+    <fieldset id="study-materials" class="study-materials" hidden><legend>По чему вы учитесь?</legend>
+      <label class="field"><span>Программа обучения</span><input name="curriculum" list="study-program-list" maxlength="120" placeholder="Как программа называется в вашей школе"><datalist id="study-program-list"></datalist></label>
+      <label id="study-catalog-label" class="field" hidden><span>Добавить учебник из списка</span><select id="study-textbook-catalog"></select></label>
+      <label class="field"><span>Ваши учебники по предмету</span><textarea name="textbooks" rows="3" maxlength="1200" placeholder="Название и автор, каждый учебник с новой строки"></textarea><small>Можно выбрать несколько книг или вписать свою. ЭФУ — электронная форма учебника.</small></label>
+    </fieldset>
+    <label class="field" id="study-question-label"><span id="study-question-title">По какому вопросу нужна консультация?</span><textarea name="question" required minlength="3" maxlength="3000" placeholder="Опишите задание или шаг, на котором возник вопрос."></textarea></label>
+    <label class="field" id="study-plan-label" hidden><span>Какой тариф хотите получить?</span><select name="plan"></select></label>
+    <label class="field"><span id="study-file-label">Задание или фото · по желанию</span><input type="file" name="file" accept=".txt,.pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dxf,.cdw"><small>До 4 МБ. Для дневника достаточно страницы с итогами четверти и подписью.</small></label>
+    <p class="study-note" id="study-submit-note"></p><button type="submit" class="button" id="study-send">Создать заявку</button><button type="button" class="s13-link" id="study-back-ask" hidden>Вернуться к консультации</button>
+    <p id="study-response" role="status"></p>
+    <a class="s13-link" id="study-claude" href="https://t.me/Proekt13_bot?start=study_ai">Спросить Claude в Telegram</a><span id="study-claude-preview" hidden>В рабочей версии здесь открывается Claude в @Proekt13_bot.</span></form></section>
+  <section id="study-cases" hidden><h2>Мои учебные заявки</h2><div id="study-list"></div></section>
+  <section id="study-book" hidden><div class="sch" id="school-lab">
+  <header class="s13-hero">
+    <div>
+      <p class="s13-kicker">Учебные примеры</p>
+      <h2 class="s13-title">Школьная тетрадь</h2>
+      <p class="s13-intro">С какого шага начать? Выбери класс и предмет. Разберём задачу и дадим похожую, чтобы ты попробовал сам.</p>
+      <div class="s13-quota"><span class="s13-dots" aria-hidden="true"><i class="filled"></i><i class="filled"></i></span><span id="sc-counter">Сегодня доступны 2 разбора из 2</span></div>
+    </div>
+    <div class="s13-cover">
+      <div class="s13-cover-head"><p id="sc-grade-label">Твой класс</p><span aria-hidden="true" class="s13-index">13<sup id="sc-exp">7</sup></span></div>
+      <div class="s13-grades" id="sc-grades" role="group" aria-labelledby="sc-grade-label"></div>
+    </div>
+  </header>
+  <nav class="s13-sections" aria-label="Школьные материалы">
+    <button type="button" data-school-tab="learn" aria-controls="sc-learn" aria-pressed="true">Разбор задания</button>
+    <button type="button" data-school-tab="award" aria-controls="sc-award" aria-pressed="false">Дневник пятёрок</button>
+    <button type="button" data-school-tab="plans" aria-controls="sc-plans" aria-pressed="false">Тарифы</button>
+  </nav>
+  <section id="sc-learn" aria-label="Разбор задания">
+    <div class="s13-setting">
+      <label class="s13-field" for="sc-subject">Предмет в примере<select id="sc-subject"></select></label>
+      <div class="s13-mode" role="group" aria-label="Вид учебного примера">
+        <button type="button" data-school-mode="paper" aria-pressed="true">Тетрадь</button>
+        <button type="button" data-school-mode="chat" aria-pressed="false">Диалог Telegram</button>
+      </div>
+    </div>
+    <div class="s13-work">
+      <article id="sc-lesson" class="s13-notebook" aria-labelledby="sc-topic"></article>
+      <aside class="s13-aside"><h3>Два вопроса в день</h3><p>По любому школьному предмету. В каждый разбор входят объяснение по шагам и задача на самопроверку.</p><hr><p class="s13-kicker">Мои разборы</p><div id="sc-history" class="s13-history"></div></aside>
+    </div>
+    <button type="button" class="s13-link" data-study-ask>Задать свой вопрос специалисту</button>
+  </section>
+  <section id="sc-award" aria-labelledby="sc-award-title" hidden>
+    <header class="s13-sectionhead"><h2 id="sc-award-title">Четверть на пять</h2><p class="s13-lead">Со второго класса все итоговые оценки за четверть — пятёрки? По дневнику с подписью учителя можно получить любой школьный тариф бесплатно.</p></header>
+    <button type="button" class="s13-btn" data-study-diary>Подать дневник на проверку</button>
+    <details class="study-diary-example"><summary>Посмотреть учебный пример проверки</summary><div class="s13-spread">
+      <article class="s13-notebook s13-diary"><p class="s13-kicker">Учебный образец · все предметы примера</p><h3 id="sc-diary-title">Четвертные оценки</h3><div id="sc-marks" class="s13-marks"></div><label class="s13-sign"><input type="checkbox" id="sc-signed" checked> В дневнике есть подпись учителя</label></article>
+      <article id="sc-award-card" class="s13-box" aria-label="Проверка и выбор тарифа"></article>
+    </div>
+    </details><p class="s13-note">Здесь можно менять оценки в вымышленном дневнике. Срок подарка после настоящей проверки предстоит утвердить. Два ежедневных разбора доступны при любых оценках.</p>
+  </section>
+  <section id="sc-plans" aria-labelledby="sc-plans-title" hidden>
+    <header class="s13-sectionhead"><h2 id="sc-plans-title">От одного шага до защиты проекта</h2><p class="s13-lead">Шесть тарифов из наброска. Ниже предлагаемый состав для обсуждения. Цены и объём сопровождения предстоит согласовать.</p></header>
+    <div id="sc-plan-grid" class="s13-plans"></div>
+    <p class="s13-note">За четверть на одни пятёрки можно выбрать любой из шести, включая Pro Max.</p>
+    <button type="button" class="s13-link" data-jump-award>Посмотреть пример дневника</button>
+  </section>
+  <p class="s13-tip" id="sc-memory" hidden>История доступна до закрытия этой страницы. Хранилище браузера недоступно.</p>
+  <div class="s13-foot"><p>Учебные примеры · дневник для демонстрации проверки</p><details><summary>Как считается запрос</summary><p>Первое открытие подробного разбора расходует один запрос. Подсказки, повторное чтение и самопроверка доступны отдельно. Два новых запроса доступны с полуночи по Екатеринбургу. В учебной тетради виден остаток на сегодня.</p><button type="button" id="sc-reset" class="s13-link">Сбросить учебные разборы для нового теста</button></details></div>
+  <span id="sc-announcement" class="s13-screen-reader" role="status" aria-live="polite"></span>
+  <noscript><div class="s13-box"><h3>Пример из тетради седьмого класса</h3><p>3(x − 2) = 15. Раздели обе части на 3 и получи x − 2 = 5. Прибавь 2. Проверка даёт 3 × (7 − 2) = 15.</p><p>Попробуй сам решить 4(x − 3) = 20. Для выбора класса, проверки ответа и работы с дневником открой HTML в браузере с JavaScript.</p></div></noscript>
+</div></section>
+</section></div></template>
+<script id="study-data" type="application/json">{"grades":{"1":[{"id":"1-1","subject":"Математика","topic":"Собираем десяток","prompt":"На ветке сидели 8 воробьёв. Прилетели ещё 3. Сколько стало?","hint":"Сколько воробьёв нужно добавить к восьми, чтобы стало десять?","steps":["Разложи 3 на 2 и 1.","Прибавь к восьми сначала двух воробьёв. Получится 10.","Остался ещё один. Теперь 10 + 1 = 11."],"answer":"11 воробьёв","test":"А если к восьми прилетят четыре?","options":["10","12","14"],"correct":"12","why":"Из четырёх берём двух до десятка, ещё двоих прибавляем к десяти."},{"id":"1-2","subject":"Русский язык","topic":"Слово по слогам","prompt":"Сколько слогов в слове «машина»?","hint":"Произнеси слово медленно и послушай гласные.","steps":["Выдели гласные звуки. Их обозначают а, и, а.","На каждый гласный звук приходится один слог.","Прочитай по частям — ма-ши-на."],"answer":"Три слога","test":"Сколько слогов в слове «лиса»?","options":["1","2","3"],"correct":"2","why":"В слове две гласные, и и а. Произнеси ли-са."},{"id":"1-3","subject":"Окружающий мир","topic":"Что живое?","prompt":"Чем живой росток отличается от деревянного карандаша?","hint":"Подумай, что изменится через неделю при подходящих условиях.","steps":["Росток поглощает воду и питательные вещества.","При свете и тепле у него могут появиться новые листья.","Карандаш сделан из дерева, но сам уже не растёт."],"answer":"Росток растёт и развивается.","test":"Что из этого может вырасти само?","options":["Камешек","Ложка","Проросток фасоли"],"correct":"Проросток фасоли","why":"У проростка при подходящих условиях продолжается рост."}],"2":[{"id":"2-1","subject":"Математика","topic":"Равные группы","prompt":"На трёх тарелках по четыре сливы. Сколько слив всего?","hint":"Нарисуй три кружка и положи в каждый по четыре точки.","steps":["В каждой группе одинаковое число слив.","Сложи размеры групп — 4 + 4 + 4.","Первые две группы дают 8, третья добавляет ещё 4."],"answer":"12 слив","test":"На пяти тарелках по две сливы. Сколько всего?","options":["7","10","12"],"correct":"10","why":"Пять одинаковых пар дают 2 + 2 + 2 + 2 + 2 = 10."},{"id":"2-2","subject":"Русский язык","topic":"Проверяем гласную","prompt":"Какую букву писать в слове «л…са», если речь о рыжей зверюшке?","hint":"Подбери родственное слово, где первый гласный под ударением.","steps":["Уточни смысл. Речь о животном.","Измени число — одна лиса, две ли́сы.","В слове «ли́сы» под ударением слышна и."],"answer":"Лиса","test":"Чем проверить первое о в слове «дома́»?","options":["До́м","Домово́й","Доми́ще"],"correct":"До́м","why":"В слове «до́м» нужная гласная под ударением."},{"id":"2-3","subject":"Окружающий мир","topic":"Состояния воды","prompt":"Кубик льда положили на блюдце в тёплой комнате. Откуда на блюдце вода?","hint":"Вспомни, из чего состоит сам лёд.","steps":["Лёд — вода в твёрдом состоянии.","В комнате кубик нагревается и тает.","Вещество остаётся тем же, меняется его состояние."],"answer":"Лёд растаял и стал жидкой водой.","test":"Что получится, если жидкая вода замёрзнет?","options":["Пар","Лёд","Песок"],"correct":"Лёд","why":"При замерзании вода переходит в твёрдое состояние."}],"3":[{"id":"3-1","subject":"Математика","topic":"Длина границы","prompt":"У прямоугольника стороны 8 см и 3 см. Сколько сантиметров по его краю?","hint":"Сосчитай все четыре стороны, двигаясь по контуру.","steps":["У прямоугольника две стороны по 8 см и две по 3 см.","Одна длинная и одна короткая вместе дают 11 см.","Таких пар две. Удвой 11."],"answer":"22 см","test":"Чему равен периметр прямоугольника 5 см на 4 см?","options":["9 см","18 см","20 см"],"correct":"18 см","why":"Периметр равен 5 + 4 + 5 + 4."},{"id":"3-2","subject":"Русский язык","topic":"Парная согласная","prompt":"Почему в слове «гриб» пишут б, хотя в конце слышится [п]?","hint":"Поставь слово во множественное число.","steps":["На конце слова звонкий согласный может оглушаться.","Измени слово — грибы. После сомнительной согласной появилась гласная.","Теперь звук [б] слышен отчётливо."],"answer":"Гриб, проверочное слово «грибы».","test":"Как проверить последнюю букву в слове «пруд»?","options":["Прудки́","Пруды́","Пру́тик"],"correct":"Пруды́","why":"Перед ы ясно слышно [д]."},{"id":"3-3","subject":"Окружающий мир","topic":"Куда делась лужа?","prompt":"После дождя на асфальте была лужа. В тёплый день она уменьшилась. Как это объяснить?","hint":"Представь, что воду никто не убирал и она не стекает.","steps":["Часть воды с поверхности может переходить в воздух.","Жидкая вода при этом превращается в водяной пар.","Когда жидкой воды становится меньше, лужа уменьшается."],"answer":"Вода испаряется.","test":"Что высушивает мокрое полотенце на верёвке?","options":["Замерзание","Таяние","Испарение"],"correct":"Испарение","why":"Вода из ткани постепенно переходит в воздух."}],"4":[{"id":"4-1","subject":"Математика","topic":"Часть от целого","prompt":"В коробке 24 карандаша. Три четверти из них синие. Сколько синих?","hint":"Сначала найди одну из четырёх равных частей.","steps":["Раздели 24 на 4 — в одной четверти 6 карандашей.","Нужны три такие части.","Вычисли 6 × 3 и сверь, что ответ меньше 24."],"answer":"18 карандашей","test":"Сколько составляют три четверти от 20?","options":["5","12","15"],"correct":"15","why":"Одна четверть — 5, три четверти — 15."},{"id":"4-2","subject":"Русский язык","topic":"Основа предложения","prompt":"Найди главные члены в предложении «Над садом медленно плыли облака».","hint":"Сначала спроси, что происходило, затем — что именно это делало.","steps":["Что делали? Плыли. Это сказуемое.","Что плыли? Облака. Это подлежащее.","Слова «над садом» и «медленно» уточняют место и образ действия."],"answer":"Облака плыли.","test":"Какая основа в предложении «На крыше уснул кот»?","options":["На крыше","Кот уснул","Уснул на крыше"],"correct":"Кот уснул","why":"Кот — тот, о ком говорится, уснул — что он сделал."},{"id":"4-3","subject":"Окружающий мир","topic":"Читаем план","prompt":"На плане верх листа указывает на север. Что находится справа от центра?","hint":"Вспомни, где восток на таком плане.","steps":["Отметь север вверху, юг внизу.","Восток будет справа, запад слева.","Объект справа от центра расположен восточнее него."],"answer":"На востоке от центра","test":"А в какой стороне объект слева?","options":["На востоке","На западе","На юге"],"correct":"На западе","why":"Если север сверху, запад находится слева."}],"5":[{"id":"5-1","subject":"Математика","topic":"Складываем дроби","prompt":"Сколько получится, если сложить ½ и ⅓?","hint":"Найди размер доли, на который можно разделить и половину, и треть.","steps":["Возьми шестые доли. Их удобно нарисовать на двух одинаковых полосках.","Одна вторая равна трём шестым, одна треть — двум шестым.","Теперь складываются части одного размера — 3/6 + 2/6."],"answer":"5/6","test":"А сколько будет ½ + ¼?","options":["2/6","3/4","1/4"],"correct":"3/4","why":"Половина — две четверти, ещё одна четверть даёт три."},{"id":"5-2","subject":"Русский язык","topic":"Прямое и переносное","prompt":"Что значит «золотые руки» во фразе «У мастера золотые руки»?","hint":"Проверь, можно ли понять это сочетание буквально в данном контексте.","steps":["Слово «золотой» буквально может обозначать материал.","Речь идёт о человеке, который умело работает.","Ценность золота помогает выразить ценность мастерства."],"answer":"Мастер очень умелый.","test":"В каком сочетании «золотой» обозначает материал?","options":["Золотой характер","Золотое сердце","Золотое кольцо из 585-й пробы"],"correct":"Золотое кольцо из 585-й пробы","why":"Проба в этом контексте указывает на состав ювелирного сплава."},{"id":"5-3","subject":"География","topic":"Масштаб","prompt":"На карте 1 см соответствует 2 км. Между двумя точками 4 см по прямой. Каково расстояние?","hint":"Подумай, сколько двухкилометровых отрезков поместилось.","steps":["За один сантиметр на этой карте принимаем 2 км.","В четырёх сантиметрах четыре таких отрезка.","Умножь 4 на 2 и подпиши единицу."],"answer":"8 км","test":"Чему на этой карте соответствуют 3 см?","options":["1,5 км","5 км","6 км"],"correct":"6 км","why":"Каждый из трёх сантиметров даёт 2 км."}],"6":[{"id":"6-1","subject":"Математика","topic":"От цены к проценту","prompt":"Билет стоит 800 ₽. Для школьников скидка 15%. Сколько стоит билет со скидкой?","hint":"Разложи 15% на 10% и 5%.","steps":["10% от 800 ₽ — это 80 ₽.","5% вдвое меньше, то есть 40 ₽. Вся скидка равна 120 ₽.","Чтобы найти цену билета, вычти скидку из 800 ₽."],"answer":"680 ₽","test":"Какова цена билета за 600 ₽ со скидкой 10%?","options":["60 ₽","540 ₽","590 ₽"],"correct":"540 ₽","why":"Скидка равна 60 ₽. Осталось заплатить 600 − 60 = 540 ₽."},{"id":"6-2","subject":"Русский язык","topic":"Сравнительная степень","prompt":"Как образовать простую сравнительную степень прилагательного «высокий»?","hint":"Закончи фразу «Этот дом высокий, а соседний ещё …».","steps":["Нужно сравнить один признак у двух домов.","У слова «высокий» в этой форме меняется основа.","Вставь форму в предложение — соседний дом выше."],"answer":"Выше","test":"Какое продолжение верно для фразы «Сегодня ветер …, чем вчера»?","options":["Более сильнее","Сильнее","Самый сильнее"],"correct":"Сильнее","why":"Для простой сравнительной степени достаточно одного слова."},{"id":"6-3","subject":"География","topic":"Суточная амплитуда","prompt":"Днём термометр показал +8 °C, ночью −3 °C. Это максимум и минимум суток. Чему равна амплитуда?","hint":"Отсчитай деления от −3 до нуля, а затем от нуля до +8.","steps":["Амплитуда равна разности между максимумом и минимумом.","Подставь температуры со знаками — 8 − (−3).","От −3 до нуля три градуса, от нуля до +8 ещё восемь."],"answer":"11 °C","test":"Какова амплитуда между −4 °C и +5 °C?","options":["1 °C","9 °C","−9 °C"],"correct":"9 °C","why":"Расстояние между отметками равно 4 + 5 = 9."}],"7":[{"id":"7-1","subject":"Алгебра","topic":"Линейное уравнение","prompt":"3(x − 2) = 15","hint":"Тройка умножает всю скобку. Какая операция отменяет умножение на 3?","steps":["Раздели обе части на 3. В скобках останется x − 2 = 5.","Прибавь 2 к обеим частям. Получится x = 7.","Подставь 7 на место x. Левая часть равна 3 × (7 − 2) = 15."],"answer":"x = 7","test":"Теперь сам. Чему равен x в уравнении 4(x − 3) = 20?","options":["5","8","17"],"correct":"8","why":"После деления на 4 получается x − 3 = 5. Прибавь 3."},{"id":"7-2","subject":"Русский язык","topic":"Причастный оборот","prompt":"Нужна ли запятая в предложении «Письмо написанное карандашом лежало на столе»?","hint":"Найди слово, от которого задаётся вопрос «какое?».","steps":["Описываемое слово — письмо. Письмо какое? Написанное карандашом.","Причастный оборот стоит после определяемого слова.","В середине этого предложения выдели оборот с двух сторон."],"answer":"Письмо, написанное карандашом, лежало на столе.","test":"Сколько запятых нужно во фразе «Книга взятая в библиотеке лежит дома»?","options":["0","1","2"],"correct":"2","why":"Оборот «взятая в библиотеке» расположен после слова «книга» внутри предложения."},{"id":"7-3","subject":"Физика","topic":"Средняя скорость","prompt":"Велосипедист проехал 18 км за 1,5 часа. Какова его средняя скорость?","hint":"Скорость показывает, сколько километров в среднем приходится на один час.","steps":["Запиши известные величины — путь 18 км, время 1,5 ч.","Раздели весь путь на всё время — 18 ÷ 1,5.","Проверь обратным действием — 12 × 1,5 = 18."],"answer":"12 км/ч","test":"Какова средняя скорость на пути 30 км за 2 часа?","options":["15 км/ч","28 км/ч","60 км/ч"],"correct":"15 км/ч","why":"30 ÷ 2 = 15 километров за час."}],"8":[{"id":"8-1","subject":"Алгебра","topic":"Квадратный корень","prompt":"Чему равен √144?","hint":"Найди неотрицательное число, квадрат которого равен 144.","steps":["Вспомни, что 12 × 12 = 144.","Знак √ обозначает арифметический квадратный корень.","Поэтому берём неотрицательное значение."],"answer":"12","test":"Чему равен √81?","options":["−9","9","±9"],"correct":"9","why":"Число 9 неотрицательно, и его квадрат равен 81."},{"id":"8-2","subject":"Русский язык","topic":"Тире в предложении","prompt":"Почему между подлежащим и сказуемым во фразе «Квадрат — прямоугольник» стоит тире?","hint":"Посмотри, какими частями речи выражены главные члены.","steps":["Подлежащее «квадрат» выражено существительным.","Именное сказуемое «прямоугольник» тоже выражено существительным в именительном падеже.","В этой фразе связка опущена. На её месте ставим тире."],"answer":"Квадрат — прямоугольник.","test":"В каком примере та же конструкция?","options":["Алмаз — минерал.","Вечер наступил.","На улице тихо."],"correct":"Алмаз — минерал.","why":"Оба главных члена здесь выражены существительными, связка опущена."},{"id":"8-3","subject":"Физика","topic":"Закон Ома","prompt":"На резисторе напряжение 6 В. Его сопротивление 3 Ом. Чему равна сила тока?","hint":"Для участка цепи используй I = U / R.","steps":["Подставь 6 В вместо U и 3 Ом вместо R.","Раздели 6 на 3.","Вольт, делённый на ом, даёт ампер."],"answer":"2 А","test":"Какой ток даёт напряжение 9 В на сопротивлении 3 Ом?","options":["0,33 А","3 А","27 А"],"correct":"3 А","why":"По закону Ома I = 9 / 3 = 3 А."}],"9":[{"id":"9-1","subject":"Алгебра","topic":"Корни уравнения","prompt":"x² − 5x + 6 = 0","hint":"Какие два числа в произведении дают 6, а в сумме 5?","steps":["Подходят 2 и 3. Разложи левую часть — (x − 2)(x − 3).","Произведение равно нулю, если хотя бы один множитель равен нулю.","Реши по очереди x − 2 = 0 и x − 3 = 0."],"answer":"x = 2 или x = 3","test":"Назови корни уравнения (x − 1)(x − 4) = 0.","options":["−1 и −4","1 и 4","0 и 5"],"correct":"1 и 4","why":"Каждая скобка отдельно может дать ноль."},{"id":"9-2","subject":"Русский язык","topic":"Придаточное причины","prompt":"Какую смысловую связь выражает «потому что» во фразе «Мы вернулись, потому что стемнело»?","hint":"Задай вопрос от первой части ко второй.","steps":["Главная часть сообщает, что произошло — мы вернулись.","Задай вопрос «почему вернулись?».","Придаточная часть объясняет причину возвращения."],"answer":"Причину","test":"Какой союз вводит причину во фразе «Я задержался, так как ждал поезд»?","options":["Я","Так как","Поезд"],"correct":"Так как","why":"Составной союз «так как» вводит объяснение задержки."},{"id":"9-3","subject":"Физика","topic":"Изменение скорости","prompt":"Скорость тележки при прямолинейном движении выросла с 2 до 8 м/с за 3 с. Ускорение постоянно. Найди его модуль.","hint":"Сначала посчитай изменение скорости.","steps":["Вычти начальную скорость из конечной — 8 − 2 = 6 м/с.","Раздели изменение на 3 с.","Каждую секунду скорость в данном движении растёт на 2 м/с."],"answer":"2 м/с²","test":"Скорость выросла с 4 до 10 м/с за 2 с. Каков модуль ускорения при тех же условиях?","options":["2 м/с²","3 м/с²","7 м/с²"],"correct":"3 м/с²","why":"(10 − 4) ÷ 2 = 3."}],"10":[{"id":"10-1","subject":"Алгебра","topic":"Показательное уравнение","prompt":"2ˣ = 32","hint":"Запиши правую часть как степень двойки.","steps":["Получим 32 = 2 × 2 × 2 × 2 × 2.","Значит, 2ˣ = 2⁵.","У степеней с этим одинаковым основанием равны показатели."],"answer":"x = 5","test":"Каков x, если 3ˣ = 81?","options":["3","4","27"],"correct":"4","why":"Четыре тройки в произведении дают 81."},{"id":"10-2","subject":"Русский язык","topic":"Точность слова","prompt":"Как точнее сказать о человеке, который умеет бережно тратить деньги: «экономичный» или «экономный»?","hint":"Сравни привычки человека и расход топлива у двигателя.","steps":["«Экономный» описывает бережливость человека.","«Экономичный» часто характеризует устройство или способ, которые требуют мало ресурсов.","Выбираем слово по тому, какое свойство хотим назвать."],"answer":"Экономный человек","test":"Как точнее назвать двигатель с малым расходом топлива?","options":["Экономический","Экономичный","Хозяйственный"],"correct":"Экономичный","why":"Речь о расходе ресурса и характеристике устройства."},{"id":"10-3","subject":"Физика","topic":"Кинетическая энергия","prompt":"Тело массой 2 кг движется со скоростью 3 м/с. Чему равна его кинетическая энергия?","hint":"Скорость в формуле E = mv²/2 возводится в квадрат.","steps":["Возведи скорость в квадрат — 3² = 9.","Умножь на массу — 2 × 9 = 18.","Раздели пополам. Единица энергии в СИ — джоуль."],"answer":"9 Дж","test":"Во сколько раз вырастет эта энергия при удвоении скорости и той же массе?","options":["В 2 раза","В 4 раза","В 8 раз"],"correct":"В 4 раза","why":"Квадрат удвоенной скорости даёт множитель 2²."}],"11":[{"id":"11-1","subject":"Алгебра","topic":"Наклон касательной","prompt":"Найди угловой коэффициент касательной к графику y = x² в точке с x = 3.","hint":"Угловой коэффициент в этой точке равен значению производной.","steps":["Найди производную функции x². Получится 2x.","Подставь абсциссу 3 — получишь 2 × 3.","Это наклон касательной именно в выбранной точке."],"answer":"k = 6","test":"А каков коэффициент в точке x = −2 того же графика?","options":["4","−2","−4"],"correct":"−4","why":"Для x = −2 производная 2x равна −4."},{"id":"11-2","subject":"Русский язык","topic":"Тезис и аргумент","prompt":"В тексте есть тезис «Совместная работа помогает замечать ошибки». Чем его обосновать?","hint":"Подбери эпизод, который объясняет, как именно это происходит.","steps":["Выдели смысл тезиса — второй взгляд помогает проверить выводы.","Приведи конкретный пример. Партнёр пересчитал расстояние и заметил перепутанные единицы.","Свяжи пример с мыслью — независимая проверка выявила ошибку в расчёте."],"answer":"Аргумент показывает, как второй человек обнаружил конкретную ошибку.","test":"Какая фраза добавляет доказательство?","options":["Вместе работать хорошо.","Сверка двух расчётов выявила лишний ноль.","Все об этом знают."],"correct":"Сверка двух расчётов выявила лишний ноль.","why":"Здесь названо действие и показан его результат."},{"id":"11-3","subject":"Физика","topic":"Период и частота","prompt":"Маятник совершил 20 полных колебаний за 10 секунд. Найди период.","hint":"Период — время одного полного колебания.","steps":["За 10 секунд произошло 20 одинаковых полных циклов.","Раздели всё время на число циклов — T = 10 / 20.","Проверь: 20 циклов по 0,5 с длятся 10 с."],"answer":"0,5 с","test":"Каков период, если 12 полных колебаний заняли 3 с?","options":["4 с","0,25 с","36 с"],"correct":"0,25 с","why":"На один цикл приходится 3 / 12 = 0,25 с."}]},"plans":[{"name":"Лайт","alias":"Базовый","description":"Разобрать один сложный шаг и увидеть похожий пример."},{"name":"Лайт+","alias":"Базовый плюс","description":"К разбору добавить упражнения на тот же приём."},{"name":"Стандарт","alias":"","description":"Собрать план по теме и пройти его по шагам."},{"name":"Стандарт плюс","alias":"","description":"Добавить к плану разбор собственных ошибок."},{"name":"Pro","alias":"","description":"Разбить учебный проект на этапы и обсудить черновик."},{"name":"Pro Max","alias":"","description":"Пройти проект до репетиции защиты с вопросами по работе."}],"levels":[{"id":"school","name":"Школа","intro":"Домашнее задание, сложная тема или школьный проект.","fields":[{"key":"grade","label":"Класс","choices":["1","2","3","4","5","6","7","8","9","10","11"]}]},{"id":"college","name":"СУЗ","intro":"Среднее учебное заведение. Практические задания, чертежи и отчёты по практике.","fields":[{"key":"institution","label":"Колледж или техникум"},{"key":"major","label":"Специальность"},{"key":"course","label":"Курс"}]},{"id":"university","name":"ВУЗ","intro":"Высшее учебное заведение. Предмет, расчёт, курсовая или подготовка к защите.","fields":[{"key":"institution","label":"Название высшего учебного заведения"},{"key":"faculty","label":"Факультет или институт"},{"key":"major","label":"Направление подготовки"},{"key":"cycle","label":"Уровень обучения","choices":["Бакалавриат","Специалитет","Магистратура","Аспирантура","Другое"]}]}],"schoolMaterials":[{"key":"curriculum","label":"Программа обучения","maximum":120,"suggestions":["21-й век"],"placeholder":"Как программа называется в вашей школе"},{"key":"textbooks","label":"Учебники по предмету","maximum":1200,"multiline":true,"placeholder":"Название и автор. Каждый учебник с новой строки."}],"textbooks":[{"grades":["7","8","9"],"subject":"Геометрия","label":"Геометрия, 7–9 классы · Л. С. Атанасян и др. (2024) · ЭФУ","authors":"Л. С. Атанасян, В. Ф. Бутузов, С. Б. Кадомцев и др.","isbn":"978-5-09-118681-9","source":"https://media.prosv.ru/content/item/15085/","id":"isbn-9785091186819","year":2024,"edition_format":"электронная","part":null},{"grades":["7"],"subject":"Русский язык","label":"Русский язык, 7 класс, ч. 1 · М. Т. Баранов и др. (2026) · ЭФУ","authors":"М. Т. Баранов, Т. А. Ладыженская, Л. А. Тростенцова и др.","isbn":"978-5-09-129061-5","source":"https://media.prosv.ru/content/item/16441/","id":"isbn-9785091290615","year":2026,"edition_format":"электронная","part":1},{"grades":["7"],"subject":"Русский язык","label":"Русский язык, 7 класс, ч. 2 · М. Т. Баранов и др. (2026) · ЭФУ","authors":"М. Т. Баранов, Т. А. Ладыженская, Л. А. Тростенцова и др.","isbn":"978-5-09-129062-2","source":"https://media.prosv.ru/content/item/16442/","id":"isbn-9785091290622","year":2026,"edition_format":"электронная","part":2}]}</script>
+<script>
+window.mountProject13School = function (root, data, host) {
+  'use strict';
+  const $ = (selector) => root.querySelector(selector);
+  const $$ = (selector) => [...root.querySelectorAll(selector)];
+  const flat = Object.values(data.grades).flat();
+  const byId = new Map(flat.map(lesson => [lesson.id, lesson]));
+  const clock = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Yekaterinburg', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const today = () => clock.format(new Date());
+  const emptyBook = () => ({opened: {}});
+  let book = emptyBook();
+  let remainingOnServer = 2;
+  let remoteVersion = 0;
+  let grade = 7;
+  let selected = data.grades[grade][0];
+  let mode = 'paper';
+  let tab = 'learn';
+  let busy = false;
+  let displayedDay = today();
+  const hints = new Set();
+  const answers = new Map();
+  const diaries = new Map();
+
+  function announce(message) {
+    $('#sc-announcement').textContent = message;
+  }
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function button(text, className, action, key) {
+    const node = element('button', text, className);
+    node.type = 'button';
+    if (key) node.dataset.scFocus = key;
+    node.addEventListener('click', action);
+    return node;
+  }
+  function focusKey(key) {
+    if (key) root.querySelector('[data-sc-focus="' + key + '"]')?.focus({preventScroll: true});
+  }
+  function left() { return remainingOnServer; }
+  function renderLedger() {
+    const remaining = left();
+    displayedDay = today();
+    $('#sc-counter').textContent = ['Сегодня использованы оба разбора','Сегодня доступен 1 разбор из 2','Сегодня доступны 2 разбора из 2'][remaining];
+    $$('.s13-dots i').forEach((dot, i) => dot.classList.toggle('filled', i < remaining));
+    const holder = $('#sc-history');
+    const ids = Object.keys(book.opened).reverse();
+    holder.replaceChildren();
+    if (!ids.length) {
+      holder.append(element('span', 'Здесь появятся открытые разборы. К ним можно вернуться в любой день.', 's13-meta'));
+      return;
+    }
+    for (const id of ids) {
+      const item = byId.get(id);
+      const level = Number(id.split('-')[0]);
+      holder.append(button(level + ' кл. · ' + item.topic, '', () => {
+        chooseGrade(level, id);
+        $('#sc-topic').focus({preventScroll: false});
+      }));
+    }
+  }
+  async function openSelected() {
+    if (busy) return;
+    busy = true;
+    const id = selected.id;
+    let message;
+    try {
+      if (!host.auth()) return;
+      const version = ++remoteVersion;
+      const result = await host.api('/study/open', 'POST', {lesson:id});
+      if (version !== remoteVersion) return;
+      book = {opened:result.opened};
+      remainingOnServer=result.remaining;
+      message='Разбор открыт. Сегодня осталось ' + result.remaining + ' из 2.';
+    } catch (error) {
+      host.notice(error.message);
+      await refresh();
+      return;
+    } finally { busy = false; }
+    renderLedger();
+    renderLesson();
+    announce(message);
+    if (id === selected.id && book.opened[id]) $('#sc-steps-title')?.focus({preventScroll: true});
+  }
+  function renderCheck(lesson, parent) {
+    const check = element('div', undefined, 's13-check');
+    check.append(element('h4', 'Проверь себя'), element('p', lesson.test));
+    const choices = element('div', undefined, 's13-toolrow');
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', 'Варианты ответа');
+    const feedback = element('div', '', 's13-feedback');
+    feedback.setAttribute('role', 'status');
+    function showChoice() {
+      const choice = answers.get(lesson.id);
+      const correct = choice === lesson.correct;
+      [...choices.children].forEach((node, i) => node.setAttribute('aria-pressed', String(lesson.options[i] === choice)));
+      feedback.classList.toggle('good', correct);
+      feedback.textContent = choice === undefined ? '' : correct ? 'Верно. ' + lesson.why : 'Попробуй ещё раз. ' + lesson.why;
+    }
+    lesson.options.forEach(word => {
+      choices.append(button(word, 's13-choice', () => {
+        answers.set(lesson.id, word);
+        showChoice();
+      }));
+    });
+    check.append(choices, feedback);
+    parent.append(check);
+    showChoice();
+  }
+  function renderLesson() {
+    const lesson = selected;
+    const opened = !!book.opened[lesson.id];
+    const chatting = mode === 'chat';
+    const withHint = hints.has(lesson.id);
+    const card = $('#sc-lesson');
+    card.replaceChildren();
+    card.className = chatting ? 's13-chat' : 's13-notebook';
+    card.append(element('p', chatting ? 'Пример диалога в Telegram' : grade + ' класс · ' + lesson.subject,
+      chatting ? 's13-dialog-heading' : 's13-kicker'));
+    const topic = element('h2', lesson.topic);
+    topic.id = 'sc-topic';
+    topic.tabIndex = -1;
+    card.append(topic);
+    if (chatting) {
+      card.append(element('p', grade + ' класс · ' + lesson.subject + '. Помоги разобрать задание.', 's13-msg me'),
+        element('p', lesson.prompt, 's13-msg'));
+    } else {
+      const formula = /^[\dx]+[ˣ²( ]/.test(lesson.prompt) && lesson.prompt.includes('=');
+      card.append(element('p', lesson.prompt, formula ? 's13-problem formula' : 's13-problem'));
+    }
+    const actions = element('div', undefined, 's13-toolrow');
+    const hint = button(withHint ? 'Скрыть подсказку' : 'Дай подсказку', 's13-btn', () => {
+      if (hints.has(lesson.id)) hints.delete(lesson.id); else hints.add(lesson.id);
+      renderLesson();
+      focusKey('hint');
+    }, 'hint');
+    hint.setAttribute('aria-expanded', String(withHint));
+    actions.append(hint);
+    if (!opened && left()) actions.prepend(button('Разобрать по шагам', 's13-btn primary', openSelected, 'unlock'));
+    card.append(actions);
+    if (withHint) {
+      const note = element('div', undefined, chatting ? 's13-msg' : 's13-hint');
+      note.append(element('b','Подсказка. '), document.createTextNode(lesson.hint));
+      card.append(note);
+    }
+    if (!opened) {
+      const note = left() ? 'Подсказка бесплатна. Подробный разбор расходует один из двух запросов.'
+        : 'На сегодня оба запроса использованы. Новый разбор будет доступен после полуночи. Подсказки и предыдущие разборы по-прежнему открыты.';
+      card.append(element('p', note, 's13-note'));
+      return;
+    }
+    const result = element('div', undefined, chatting ? 's13-msg s13-result' : 's13-result');
+    const heading = element('h3', 'Решение по шагам');
+    heading.id = 'sc-steps-title';
+    heading.tabIndex = -1;
+    const steps = element('ol', undefined, 's13-steps');
+    lesson.steps.forEach(step => steps.append(element('li', step)));
+    result.append(heading, steps, element('p', 'Ответ: ' + lesson.answer, 's13-answer'));
+    card.append(result);
+    renderCheck(lesson, card);
+    card.append(button('Скачать разбор', 's13-link', () => exportLesson(lesson)));
+  }
+  function setMode(value) {
+    mode = value;
+    $$('[data-school-mode]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.schoolMode === value)));
+    renderLesson();
+  }
+  function chooseGrade(value, lessonId) {
+    grade = value;
+    const lessons = data.grades[grade];
+    selected = lessons.find(item => item.id === lessonId) || lessons[0];
+    $('#sc-exp').textContent = String(grade);
+    host.gradeChanged?.(grade);
+    $$('#sc-grades button').forEach(node => node.setAttribute('aria-pressed', String(Number(node.value) === grade)));
+    const subject = $('#sc-subject');
+    subject.replaceChildren();
+    lessons.forEach(item => {
+      const opt = element('option', item.subject);
+      opt.value = item.id;
+      subject.append(opt);
+    });
+    subject.value = selected.id;
+    renderLesson();
+    renderDiary();
+  }
+  function setTab(value) {
+    tab = value;
+    $$('[data-school-tab]').forEach(node => {
+      const isActive = node.dataset.schoolTab === tab;
+      node.setAttribute('aria-pressed', String(isActive));
+      $('#' + node.getAttribute('aria-controls')).hidden = !isActive;
+    });
+    if (tab === 'award') renderDiary();
+  }
+  function getDiary() {
+    if (!diaries.has(grade)) diaries.set(grade, {marks: [5,5,5,5], signed: true, stage: 'draft', plan: 0});
+    return diaries.get(grade);
+  }
+  function renderDiary() {
+    const entry = getDiary();
+    const eligibleAge = grade >= 2;
+    const marks = $('#sc-marks');
+    const signature = $('#sc-signed');
+    const card = $('#sc-award-card');
+    marks.replaceChildren();
+    card.replaceChildren();
+    signature.parentNode.hidden = !eligibleAge;
+    signature.checked = entry.signed;
+    $('#sc-diary-title').textContent = eligibleAge ? grade + ' класс · итоги четверти' : 'Первый класс';
+    if (!eligibleAge) {
+      marks.append(element('p', 'В первом классе в этом примере нет ведомости с четвертными оценками.', 's13-lead'));
+      card.append(element('h3','Два разбора каждый день'), element('p','Уже можно задавать вопросы по любому предмету. Программа за пятёрки открывается со второго класса.'),
+        button('К разбору задания','s13-btn',() => {setTab('learn'); $('[data-school-tab="learn"]').focus();}));
+      return;
+    }
+    const subjects = [data.grades[grade][0].subject, 'Русский язык',data.grades[grade][2].subject,grade < 5 ? 'Литературное чтение':'Литература'];
+    subjects.forEach((name, index) => {
+      const row = element('label', undefined, 's13-markrow');
+      const select = element('select');
+      select.setAttribute('aria-label', 'Четвертная оценка · ' + name);
+      [5,4,3,2].forEach(value => {
+        const opt = element('option', String(value));
+        opt.value = String(value);
+        select.append(opt);
+      });
+      select.value = String(entry.marks[index]);
+      select.dataset.scFocus = 'mark' + index;
+      select.addEventListener('change', () => {
+        entry.marks[index] = Number(select.value);
+        entry.stage = 'draft';
+        renderDiary();
+        focusKey('mark' + index);
+      });
+      row.append(element('span', name), select);
+      marks.append(row);
+    });
+    if (!entry.marks.every(value => value === 5) || !entry.signed) {
+      card.append(element('h3','Что ещё нужно'));
+      if (!entry.marks.every(value => value === 5)) card.append(element('p','Для подарка нужны пятёрки по всем предметам за четверть. Ежедневные разборы уже доступны.'));
+      if (!entry.signed) card.append(element('p','В подтверждении нужна подпись учителя.'));
+      return;
+    }
+    if (entry.stage === 'draft') {
+      card.append(element('p','Условия выполнены в примере','s13-award-state'),element('h3','Передать на проверку'),
+        element('p','В рабочем сценарии специалист сверит итоговые оценки за четверть и подпись учителя. Здесь используется вымышленный дневник.'),
+        button('Передать образец на проверку','s13-btn primary',()=>advanceDiary('review','review')));
+    } else if (entry.stage === 'review') {
+      card.append(element('p','Образец на проверке','s13-award-state'),element('h3','Проверка специалистом'),
+        element('p','Ученик видит статус заявки. В демонстрации можно посмотреть, что произойдёт после подтверждения специалиста.'),
+        button('Показать подтверждение в демо','s13-btn primary',()=>advanceDiary('verified','plan'),'review'));
+    } else if (entry.stage === 'verified') {
+      card.append(element('p','Образец подтверждён','s13-award-state'),element('h3','Выбери свой подарок'));
+      const label = element('label', 'Любой школьный тариф', 's13-field');
+      const select = element('select');
+      select.dataset.scFocus = 'plan';
+      data.plans.forEach((plan, i) => {
+        const option = element('option', plan.name);
+        option.value = String(i);
+        select.append(option);
+      });
+      select.value = String(entry.plan);
+      select.addEventListener('change', () => {entry.plan = Number(select.value);});
+      label.append(select);
+      card.append(label,button('Применить подарок в демо','s13-btn primary',()=>advanceDiary('active','receipt')));
+    } else {
+      const ticket = element('div',undefined,'s13-ticket');
+      ticket.append(element('strong', data.plans[entry.plan].name + ' · 0 ₽'),element('p','Стоимость по программе за четверть на пятёрки.'));
+      card.append(element('p','Подарок в демонстрации','s13-award-state'),element('h3','Тариф выбран'),ticket,
+        button('Выбрать другой тариф в демо','s13-link',()=>advanceDiary('verified','plan'),'receipt'));
+    }
+  }
+  function advanceDiary(stage, focus) {
+    const record = getDiary();
+    if (grade < 2 || !record.signed || record.marks.some(n => n !== 5)) return;
+    record.stage = stage;
+    renderDiary();
+    focusKey(focus);
+    announce($('#sc-award-card').innerText);
+  }
+  function downloadText(name, text) {
+    const url = URL.createObjectURL(new Blob([text], {type:'text/plain;charset=utf-8'}));
+    const link = element('a');
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function exportLesson(lesson) {
+    const lines = ['Проект 13 · ' + grade + ' класс · ' + lesson.subject, lesson.topic, '', lesson.prompt,
+      '', ...lesson.steps.map((step,i) => (i+1) + '. ' + step), '', 'Ответ: ' + lesson.answer, '', 'Для самостоятельной работы', lesson.test];
+    downloadText('school-13-razbor-' + lesson.id + '.txt', lines.join('\n') + '\n');
+    announce('Разбор с задачей для самостоятельной работы подготовлен для скачивания.');
+  }
+  for (let level = 1; level <= 11; level++) {
+    const choice = button(String(level), '', () => {
+      chooseGrade(level);
+      announce('Выбран ' + level + ' класс.');
+    });
+    choice.value = String(level);
+    choice.setAttribute('aria-label',level + ' класс');
+    $('#sc-grades').append(choice);
+  }
+  $('#sc-subject').addEventListener('change', e => {
+    selected = byId.get(e.target.value);
+    renderLesson();
+  });
+  $$('[data-school-mode]').forEach(node => node.addEventListener('click', () => setMode(node.dataset.schoolMode)));
+  $$('[data-school-tab]').forEach(node => node.addEventListener('click', () => setTab(node.dataset.schoolTab)));
+  $('[data-jump-award]').addEventListener('click',() => {setTab('award'); $('[data-school-tab="award"]').focus();});
+  $('#sc-signed').addEventListener('change', e => {
+    const record = getDiary();
+    record.signed = e.target.checked;
+    record.stage = 'draft';
+    renderDiary();
+  });
+  data.plans.forEach(plan => {
+    const node = element('article', undefined, 's13-plan');
+    node.append(element('h3',plan.name));
+    if (plan.alias) node.append(element('small',plan.alias));
+    node.append(element('p',plan.description));
+    $('#sc-plan-grid').append(node);
+  });
+  $('#sc-reset').hidden = !host.preview;
+  $('#sc-reset').addEventListener('click', async () => {
+    if (host.preview) {host.resetBook(); await refresh(true);}
+  });
+  async function refresh(reset = false) {
+    const version = ++remoteVersion;
+    if (reset === true) {
+      book=emptyBook(); remainingOnServer=2; answers.clear(); hints.clear(); diaries.clear();
+      renderDiary(); renderLedger(); renderLesson();
+    }
+    if (!host.signedIn()) return;
+    try {
+      const response = await host.api('/study/book');
+      if (version !== remoteVersion) return;
+      book={opened:response.opened}; remainingOnServer=response.remaining;
+      renderLedger(); renderLesson();
+    } catch(error) {if (version === remoteVersion) host.notice(error.message);}
+  }
+  window.addEventListener('pageshow', () => {if (root.isConnected) refresh();});
+  document.addEventListener('visibilitychange', () => {if (!document.hidden && root.isConnected) refresh();});
+  setInterval(() => {if (!document.hidden && root.isConnected && displayedDay !== today()) refresh();}, 30000);
+  chooseGrade(grade);
+  renderLedger();
+  return {refresh, chooseGrade, grade:() => grade};
+};
+</script>
+<script>
+'use strict';
+window.Project13Study = (() => {
+  const content = JSON.parse(document.getElementById('study-data').textContent);
+  let root, school, host, level, kind, identity, requestId, section;
+  const drafts = new Map();
+  const $ = selector => root.querySelector(selector);
+  const levels = new Map(content.levels.map(item => [item.id,item]));
+  const uuid = () => typeof crypto.randomUUID==='function' ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  function node(tag,text) {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
+  function choice(select,value) {const opt=node('option',value);opt.value=value;select.append(opt);}
+  function showSection(next) {
+    section=next;
+    for(const key of ['ask','cases','book']) $('#study-'+key).hidden=key!==next;
+    root.querySelectorAll('[data-study-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.studySection===next && !(next==='ask' && kind==='tutoring'))));
+    $('[data-study-tutor]').setAttribute('aria-pressed',String(next==='ask' && kind==='tutoring'));
+    if(next==='cases') listCases();
+    if(next==='book') school.refresh();
+  }
+  function remember() {
+    if (!level) return;
+    const f=$('#study-form'), values={};
+    for(const field of levels.get(level).fields) values[field.key]=f.elements[field.key].value;
+    for(const key of ['subject','question','plan','curriculum','textbooks']) values[key]=f.elements[key].value;
+    drafts.set(level,{values,kind,requestId});
+  }
+  function selectLevel(key) {
+    const next=levels.get(key);
+    if (!next) {remember();level=null;$('#study-branch').hidden=true;}
+    for(const b of $('#study-levels').children) b.setAttribute('aria-pressed',String(b.value===key));
+    if (!next) return;
+    $('#study-branch').hidden=false;
+    if(level===key)return;
+    remember();level=key;
+    const draft=drafts.get(key);
+    kind=draft?.kind||'question';requestId=draft?.requestId||uuid();
+    const form=$('#study-form');form.reset();
+    $('#study-response').textContent='';
+    const holder=$('#study-fields');holder.replaceChildren();
+    for(const field of next.fields) {
+      const label=node('label');label.className='field';
+      const control=node(field.choices?'select':'input');control.name=field.key;control.required=true;
+      if(field.choices) {
+        const empty=node('option','Выберите');empty.value='';control.append(empty);
+        field.choices.forEach(v=>choice(control,v));
+      } else control.maxLength=120;
+      control.value=draft?.values[field.key] || '';
+      if(field.key==='grade') control.addEventListener('change',()=>{
+        if(control.value) school.chooseGrade(Number(control.value));
+        updateKind();
+      });
+      label.append(node('span',field.label),control);holder.append(label);
+    }
+    for(const key of ['subject','question','plan','curriculum','textbooks']) if(draft?.values[key]) form.elements[key].value=draft.values[key];
+    if(level==='school' && form.elements.grade.value) school.chooseGrade(Number(form.elements.grade.value));
+    $('[data-study-section=book]').hidden=key!=='school';
+    $('[data-study-tutor]').hidden=key!=='school';
+    updateKind();
+    showSection('ask');
+  }
+  function updateKind() {
+    const f=$('#study-form');
+    if(kind==='diary' && (level!=='school'||Number(f.elements.grade.value)<2)) kind='question';
+    const diary=kind==='diary';
+    const tutoring=kind==='tutoring';
+    const materials=level==='school'&&!diary;
+    f.elements.subject.placeholder=level==='school'?'Например, геометрия':'Например, инженерная графика';
+    $('#study-materials').hidden=!materials;
+    for(const field of content.schoolMaterials){const input=f.elements[field.key];input.disabled=!materials;input.required=materials;}
+    const catalog=$('#study-textbook-catalog');
+    catalog.replaceChildren();
+    const prompt=node('option','Выберите учебник');prompt.value='';catalog.append(prompt);
+    const books=materials?content.textbooks.filter(b=>b.grades.includes(f.elements.grade.value)):[];
+    books.forEach(b=>choice(catalog,b.label));
+    $('#study-catalog-label').hidden=!books.length;
+    for(const k of ['subject','question']) {$('#study-'+k+'-label').hidden=diary;f.elements[k].disabled=diary;}
+    $('#study-plan-label').hidden=!diary;f.elements.plan.disabled=!diary;
+    $('#study-back-ask').hidden=!diary&&!tutoring;
+    f.elements.file.required=diary;
+    $('#study-file-label').textContent=diary?'Страница дневника с итогами и подписью учителя':'Задание или фото · по желанию';
+    $('#study-form-title').textContent=tutoring?'Индивидуальное репетиторство':diary?'Дневник на проверку':'Консультация · '+levels.get(level).name;
+    $('#study-question-title').textContent=tutoring?'Какую тему вы хотите разобрать на занятии?':'По какому вопросу нужна консультация?';
+    $('#study-send').textContent=tutoring?'Подать заявку на занятие':'Создать заявку';
+    $('#study-submit-note').textContent=diary?'Специалист проверит дневник и ответит в карточке заявки.':
+      tutoring?'Преподаватель ответит в карточке заявки. Там можно согласовать время и условия занятия.':
+      level==='school'?'Новое школьное задание использует один из двух бесплатных запросов за день.':'Ответ специалиста и материалы появятся в карточке заявки.';
+  }
+  async function listCases() {
+    const holder=$('#study-list');holder.replaceChildren();
+    if(!host.signedIn()){
+      const login=node('button','Войти в кабинет');login.className='button';login.onclick=host.auth;holder.append(login);return;
+    }
+    const who=host.identity();
+    try {
+      const {orders}=await host.api('/orders');
+      if(who!==host.identity()||section!=='cases')return;
+      holder.replaceChildren();
+      const cases=orders.filter(o=>o.education);
+      if(!cases.length)holder.append(node('p','Учебных заявок пока нет.'));
+      for(const order of cases){
+        const line=node('div');line.className='study-case';
+        const a=node('button',order.id+' · '+order.title);
+        a.type='button';a.onclick=()=>host.openCase(order.id);
+        line.append(a,node('span',levels.get(order.education.level)?.name||''));holder.append(line);
+      }
+    }catch(e){holder.textContent=e.message;}
+  }
+  async function submit(e) {
+    e.preventDefault();
+    const f=e.currentTarget;
+    if(!host.auth())return;
+    const button=$('#study-send');if(button.disabled)return;
+    const who=host.identity(), current=level;
+    const d={level,kind,context:{},request_id:'study:'+requestId,subject:f.elements.subject.value.trim(),question:f.elements.question.value.trim(),plan:f.elements.plan.value};
+    for(const field of levels.get(level).fields)d.context[field.key]=f.elements[field.key].value.trim();
+    if(level==='school'&&kind!=='diary')for(const field of content.schoolMaterials)d.context[field.key]=f.elements[field.key].value.trim();
+    button.disabled=true;
+    try {
+      const file=f.elements.file.files[0];
+      if(file){if(file.size>4*1024*1024)throw Error('Файл должен быть не больше 4 МБ.');d.file=await host.file(file);}
+      if(who!==host.identity())return;
+      const {order}=await host.api('/study/requests','POST',d);
+      if(who!==host.identity())return;
+      drafts.delete(current);
+      if(level===current) {
+        f.elements.question.value='';f.elements.file.value='';requestId=uuid();kind='question';updateKind();
+        $('#study-response').textContent='Сохранена заявка '+order.id+'.';
+      }
+      await school.refresh();host.openCase(order.id);
+    }catch(err){$('#study-response').textContent=err.message;}
+    finally{button.disabled=false;}
+  }
+  function init() {
+    root=document.getElementById('study-template').content.firstElementChild.cloneNode(true);
+    for(const item of content.levels){
+      const b=node('button');b.value=item.id;b.type='button';b.setAttribute('aria-pressed','false');
+      b.append(node('strong',item.name),node('span',item.intro));
+      b.onclick=()=>{if(host.navigate)host.navigate(item.id);else selectLevel(item.id);};$('#study-levels').append(b);
+    }
+    content.plans.forEach(p=>choice($('#study-form').elements.plan,p.name));
+    root.querySelectorAll('[data-study-section]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.studySection==='ask'){kind='question';updateKind();}
+      showSection(b.dataset.studySection);
+    });
+    $('[data-study-tutor]').onclick=()=>{kind='tutoring';updateKind();showSection('ask');};
+    content.schoolMaterials[0].suggestions.forEach(name=>choice($('#study-program-list'),name));
+    $('#study-textbook-catalog').addEventListener('change',e=>{
+      const field=$('#study-form').elements.textbooks;
+      if(!e.target.value)return;
+      const lines=field.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+      if(!lines.includes(e.target.value))lines.push(e.target.value);
+      const value=lines.join('\n');
+      if(value.length<=content.schoolMaterials[1].maximum)field.value=value;else host.notice('Список учебников слишком длинный.');
+      e.target.value='';
+    });
+    school=window.mountProject13School($('#school-lab'),content,{
+      get preview(){return host.preview;},api:(...args)=>host.api(...args),auth:()=>host.auth(),signedIn:()=>host.signedIn(),
+      notice:m=>host.notice(m),resetBook:()=>host.resetBook?.(),
+      gradeChanged:g=>{const f=$('#study-form').elements.grade;if(f){f.value=String(g);if(level==='school')updateKind();}}
+    });
+    $('[data-study-ask]').onclick=()=>{kind='question';updateKind();showSection('ask');$('#study-form-title').scrollIntoView({block:'start'});};
+    $('[data-study-diary]').onclick=()=>{
+      if(school.grade()<2){host.notice('Программа за пятёрки начинается со второго класса.');return;}
+      $('#study-form').elements.grade.value=String(school.grade());
+      kind='diary';updateKind();showSection('ask');$('#study-form-title').scrollIntoView({block:'start'});
+    };
+    $('#study-back-ask').onclick=()=>{kind='question';updateKind();showSection('ask');};
+    $('#study-form').addEventListener('submit',submit);
+  }
+  function mount(target, branch, adapter) {
+    host=adapter;if(!root)init();
+    if(root.parentNode!==target)target.replaceChildren(root);
+    const id=host.identity(), changed=id!==identity;
+    if(changed){
+      if(identity && identity!=='guest'){level=null;drafts.clear();$('#study-form').reset();$('#study-list').replaceChildren();school.chooseGrade(7);}
+      identity=id;school.refresh(true);
+    }
+    $('#study-claude').hidden=host.preview;
+    $('#study-claude-preview').hidden=!host.preview;
+    $('#study-mode-note').hidden=!host.preview;
+    $('#study-mode-note').textContent='Пример общего кабинета. Заявки и вложения в этом просмотре обрабатываются локально.';
+    selectLevel(branch);
+    if(!changed && section==='cases')listCases();
+    return root;
+  }
+  return {mount,levels:content.levels};
+})();
+</script>
+<script>
+'use strict';
+function previewStudyAdapter(navigate) {
+  const orders=[];
+  const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Yekaterinburg',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const source=JSON.parse(document.getElementById('study-data').textContent);
+  const knownLessons=new Set(Object.values(source.grades).flat().map(lesson=>lesson.id));
+  const storageKey='project13.school.workbook.v1';
+  let opened={}, usage={}, counter=0;
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'{}');
+    opened=Object.fromEntries(Object.entries(saved.opened||{}).filter(([id,day])=>knownLessons.has(id)&&typeof day==='string'));
+    usage=Object.fromEntries(Object.entries(saved.usage||{}).filter(([,day])=>day===today()));
+  } catch {}
+  const rows=()=>({opened:{...opened},remaining:Math.max(0,2-Object.values({...opened,...usage}).filter(day=>day===today()).length)});
+  function write(){try{localStorage.setItem(storageKey,JSON.stringify({opened,usage}));}catch{}}
+  function take(key,isLesson){
+    if(opened[key]||usage[key])return;
+    if(!rows().remaining)throw Error('Оба школьных запроса сегодня использованы.');
+    if(isLesson)opened[key]=today();else usage[key]=today();
+    write();
+  }
+  function notice(msg){const out=document.getElementById('study-response');if(out)out.textContent=msg;const live=document.getElementById('sc-announcement');if(live)live.textContent=msg;}
+  const adapter={preview:true,auth:()=>true,signedIn:()=>true,identity:()=>'preview',navigate,notice,
+    resetBook(){opened={};for(const k of Object.keys(usage))delete usage[k];write();},
+    file:async f=>({name:f.name,size:f.size}),
+    async api(path,method='GET',args={}){
+      if(path==='/study/book')return rows();
+      if(path==='/study/open'){take(args.lesson,true);return rows();}
+      if(path==='/orders')return {orders:orders.slice().reverse()};
+      if(path!=='/study/requests')throw Error('Этот экран доступен в рабочем кабинете.');
+      const prev=orders.find(o=>o.request_id===args.request_id);if(prev)return {order:prev};
+      const level=source.levels.find(row=>row.id===args.level);
+      if(!level || level.fields.some(f=>!args.context[f.key]))throw Error('Заполните сведения об обучении.');
+      if(!['question','tutoring','diary'].includes(args.kind)||(args.kind==='tutoring'&&args.level!=='school'))throw Error('Выберите тип обращения.');
+      if(args.level==='school'&&args.kind!=='diary'&&source.schoolMaterials.some(f=>!args.context[f.key]?.trim()||args.context[f.key].length>f.maximum))throw Error('Укажите программу обучения и учебники по предмету.');
+      if(args.kind==='diary'&&(!args.file||args.level!=='school'||Number(args.context.grade)<2))throw Error('Проверьте класс и прикрепите дневник.');
+      if(args.kind!=='diary'&&(!args.subject||args.question.length<3))throw Error('Введите предмет и свой вопрос.');
+      if(args.level==='school'&&args.kind==='question')take(args.request_id,false);
+      const title=args.kind==='tutoring'?'Репетиторство · '+args.subject:(args.kind==='diary'?'Дневник за четверть':args.subject)+' · '+level.name;
+      const order={...args,id:'DEMO-'+String(++counter).padStart(3,'0'),title,education:{level:args.level,kind:args.kind,context:{...args.context}},levelName:level.name};
+      orders.push(order);return {order};
+    },
+    openCase(id){
+      const o=orders.find(item=>item.id===id);if(!o)return;
+      document.querySelector('#study-hub [data-study-section=cases]').click();
+      const holder=document.getElementById('study-list');
+      const article=document.createElement('article');article.className='study-case-detail';
+      const h=document.createElement('h3');h.textContent=o.id+' · '+o.title;article.append(h);
+      const level=source.levels.find(i=>i.id===o.level);
+      const fields=level.fields.concat(o.level==='school'&&o.kind!=='diary'?source.schoolMaterials:[]);
+      for(const line of [...fields.map(f=>f.label+' · '+o.context[f.key]),o.kind==='diary'?'Дневник на проверке · '+o.plan:o.question,o.file?'Вложение · '+o.file.name:'']){
+        if(line){const p=document.createElement('p');p.textContent=line;article.append(p);}
+      }
+      // Let the asynchronous history render finish, then show the requested detail.
+      Promise.resolve().then(()=>{if(!document.getElementById('study-cases')?.hidden){holder.querySelector('.study-case-detail')?.remove();holder.prepend(article);}});
+    }
+  };
+  return adapter;
+}
+</script>
+<!-- unified:assets-end -->
+<script>const views={"publicHome":"\u003csection class=\"landing13-hero\" id=\"landing-start\">\u003cdiv class=\"hero13-center\">\u003cdiv class=\"project-orb\" aria-hidden=\"true\">\u003cspan class=\"orb-number\">13\u003c/span>\u003cspan class=\"orb-label\">ПРОЕКТ\u003c/span>\u003c/div>\u003ch1>Помощь в учёбе.\u003cspan>По вашему предмету.\u003c/span>\u003c/h1>\u003cp class=\"hero13-intro\">Разберите задание, обсудите проект или задайте вопрос преподавателю.\u003c/p>\u003cdiv class=\"buttons\">\u003ca class=\"button\" href=\"#new\">Обсудить задачу\u003c/a>\u003ca class=\"button secondary\" href=\"#home/services\">Смотреть услуги\u003c/a>\u003c/div>\u003csection class=\"study-home\">\u003ch2>Где вы учитесь?\u003c/h2>\u003cdiv class=\"study-home-links\">\u003ca href=\"#study/school\">\u003cstrong>Школа\u003c/strong>\u003cspan>Домашнее задание, сложная тема или школьный проект.\u003c/span>\u003c/a>\u003ca href=\"#study/college\">\u003cstrong>СУЗ\u003c/strong>\u003cspan>Среднее учебное заведение. Практические задания, чертежи и отчёты по практике.\u003c/span>\u003c/a>\u003ca href=\"#study/university\">\u003cstrong>ВУЗ\u003c/strong>\u003cspan>Высшее учебное заведение. Предмет, расчёт, курсовая или подготовка к защите.\u003c/span>\u003c/a>\u003c/div>\u003c/section>\u003c/div>\u003c/section>\n\u003csection class=\"page-section landing-services\" id=\"landing-services\">\u003cdiv class=\"section-head\">\u003cdiv>\u003cspan class=\"eyebrow\">01 / УСЛУГИ\u003c/span>\u003ch2>С чем нужна помощь?\u003c/h2>\u003cp class=\"section-intro\">Консультации, расчёты и оформление. Уточним объём, стоимость и срок до начала работы.\u003c/p>\u003c/div>\u003ca class=\"button\" href=\"#new\">Оставить заявку \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/a>\u003c/div>\u003cdiv class=\"grid service-grid\">\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">∑\u003c/span>\u003cspan class=\"service-number\">01\u003c/span>\u003c/div>\u003ch3>Инженерные расчёты\u003c/h3>\u003cp>Разбор метода и проверка собственного расчёта.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/engineering_review\" aria-label=\"Заявка: Инженерные расчёты\">↗\u003c/a>\u003c/div>\u003c/article>\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">⌗\u003c/span>\u003cspan class=\"service-number\">02\u003c/span>\u003c/div>\u003ch3>Чертежи и CAD\u003c/h3>\u003cp>Обратная связь по геометрии и оформлению чертежа.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/cad_review\" aria-label=\"Заявка: Чертежи и CAD\">↗\u003c/a>\u003c/div>\u003c/article>\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">↗\u003c/span>\u003cspan class=\"service-number\">03\u003c/span>\u003c/div>\u003ch3>Надёжность\u003c/h3>\u003cp>Разбор модели отказов и восстановления.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/reliability_review\" aria-label=\"Заявка: Надёжность\">↗\u003c/a>\u003c/div>\u003c/article>\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">₽\u003c/span>\u003cspan class=\"service-number\">04\u003c/span>\u003c/div>\u003ch3>Нефтегазовая экономика\u003c/h3>\u003cp>Разбор экономической модели проекта.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/oil_gas_economics\" aria-label=\"Заявка: Нефтегазовая экономика\">↗\u003c/a>\u003c/div>\u003c/article>\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">¶\u003c/span>\u003cspan class=\"service-number\">05\u003c/span>\u003c/div>\u003ch3>Оформление материалов\u003c/h3>\u003cp>Структура, формулы, таблицы и требования к оформлению.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/document_format\" aria-label=\"Заявка: Оформление материалов\">↗\u003c/a>\u003c/div>\u003c/article>\u003carticle class=\"card service-card\">\u003cdiv class=\"service-top\">\u003cspan class=\"service-symbol\" aria-hidden=\"true\">▤\u003c/span>\u003cspan class=\"service-number\">06\u003c/span>\u003c/div>\u003ch3>Подготовка к печати\u003c/h3>\u003cp>Согласование параметров печатного комплекта.\u003c/p>\u003cdiv class=\"card-bottom\">\u003cspan>Обсудим задачу и стоимость\u003c/span>\u003ca class=\"link-arrow\" href=\"#new/print\" aria-label=\"Заявка: Подготовка к печати\">↗\u003c/a>\u003c/div>\u003c/article>\u003c/div>\u003c/section>\n\u003csection class=\"page-section process-section\" id=\"landing-process\">\u003cdiv class=\"section-head\">\u003cdiv>\u003cspan class=\"eyebrow\">02 / ПРОЦЕСС\u003c/span>\u003ch2>Как работаем\u003c/h2>\u003c/div>\u003c/div>\u003col class=\"process-list\">\u003cli>\u003cspan class=\"process-index\" aria-hidden=\"true\">01\u003c/span>\u003ch3>Расскажи о задаче\u003c/h3>\u003cp>Добавь вопрос, пример, методичку или свои материалы.\u003c/p>\u003c/li>\u003cli>\u003cspan class=\"process-index\" aria-hidden=\"true\">02\u003c/span>\u003ch3>Согласуем детали\u003c/h3>\u003cp>Уточним объём работы, срок и стоимость в переписке.\u003c/p>\u003c/li>\u003cli>\u003cspan class=\"process-index\" aria-hidden=\"true\">03\u003c/span>\u003ch3>Всё остаётся в кабинете\u003c/h3>\u003cp>В одной карточке — статус, переписка и версии файлов.\u003c/p>\u003c/li>\u003c/ol>\u003c/section>\n\u003csection class=\"page-section philosophy-section\" id=\"landing-philosophy\" aria-labelledby=\"philosophy-heading\">\u003ch2 class=\"philosophy-heading\" id=\"philosophy-heading\">Манифест\u003c/h2>\u003cp class=\"philosophy-text\">Мы убрали всё лишнее, чтобы осталось главное. Технологии не должны требовать внимания — они должны его заслуживать. Тринадцать — не число. Это стандарт.\u003c/p>\u003c/section>\n\u003csection class=\"page-section\" id=\"landing-prices\">\u003cdiv class=\"section-head\">\u003cdiv>\u003cspan class=\"eyebrow\">СТОИМОСТЬ\u003c/span>\u003ch2>Начнём с вашей задачи.\u003c/h2>\u003cp class=\"section-intro\">Ориентиры по стоимости. Точную сумму и состав работы согласуем после просмотра задания.\u003c/p>\u003c/div>\u003c/div>\u003cdl class=\"price-list\">\u003cdiv class=\"price-row\">\u003cdt>Реферат\u003c/dt>\u003cdd>от 1 500 ₽\u003c/dd>\u003c/div>\u003cdiv class=\"price-row\">\u003cdt>Курсовая работа\u003c/dt>\u003cdd>от 3 500 ₽\u003c/dd>\u003c/div>\u003c/dl>\u003cp class=\"price-note\">Стоимость расчётов, чертежей и других задач определяем по исходным материалам, требованиям и сроку.\u003c/p>\u003ca class=\"button secondary\" href=\"#new\">Обсудить стоимость ↗\u003c/a>\u003c/section>\n\u003csection class=\"page-section app-section\" id=\"landing-app\">\u003cdiv class=\"app-feature\">\u003cdiv>\u003cspan class=\"eyebrow\">03 / ПРИЛОЖЕНИЕ\u003c/span>\u003ch2>Кабинет всегда\u003cbr>под рукой.\u003c/h2>\u003cp>Добавь значок «Проекта 13» из браузера на iPhone, Android или компьютер. На всех устройствах — один аккаунт.\u003c/p>\u003cbutton class=\"button secondary\" data-action=\"install\">Как установить \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/button>\u003c/div>\u003cdiv class=\"app-graphic\" aria-hidden=\"true\">\u003cdiv class=\"mini-phone\">\u003cspan class=\"phone-speaker\">\u003c/span>\u003cspan class=\"phone-logo\">13\u003c/span>\u003cspan class=\"phone-line\">\u003c/span>\u003cspan class=\"phone-line short\">\u003c/span>\u003cspan class=\"phone-button\">\u003c/span>\u003c/div>\u003c/div>\u003c/div>\u003c/section>\n\u003csection class=\"page-section referral-section\" id=\"landing-referrals\">\u003cdiv class=\"section-head\">\u003cdiv>\u003cspan class=\"eyebrow\">04 / ПАРТНЁРАМ\u003c/span>\u003ch2>Пригласи друга\u003c/h2>\u003cp class=\"section-intro\">Личная ссылка и история начислений — в кабинете. Проценты считаются с оплаченных заказов.\u003c/p>\u003c/div>\u003ca class=\"button secondary\" href=\"#referrals\">Партнёрская программа \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/a>\u003c/div>\u003cdiv class=\"referral-rates\">\u003cdiv>\u003cstrong>7%\u003c/strong>\u003cspan>1-я линия\u003c/span>\u003c/div>\u003cdiv>\u003cstrong>5%\u003c/strong>\u003cspan>2-я линия\u003c/span>\u003c/div>\u003cdiv>\u003cstrong>3%\u003c/strong>\u003cspan>3-я линия\u003c/span>\u003c/div>\u003c/div>\u003c/section>\n\u003csection class=\"page-section telegram-section\" id=\"landing-telegram\">\u003cdiv class=\"section-head\">\u003cdiv>\u003cspan class=\"eyebrow\">05 / TELEGRAM\u003c/span>\u003ch2>Наш бот\u003c/h2>\u003c/div>\u003c/div>\u003csection class=\"card telegram-card\">\u003cdiv class=\"telegram-symbol\" aria-hidden=\"true\">\u003csvg viewBox=\"0 0 48 48\" fill=\"none\">\u003cpath d=\"m7 22 32-12-6 29-11-9-6 5 2-11 14-9-18 7 7 4\" fill=\"currentColor\"/>\u003c/svg>\u003c/div>\u003cdiv>\u003cspan class=\"eyebrow\">НА СВЯЗИ В TELEGRAM\u003c/span>\u003ch2>Привычный чат.\u003cbr>Наш помощник рядом.\u003c/h2>\u003cp>Наш бот — \u003cb>@Proekt13_bot\u003c/b>. Для работы с заявками и материалами сайта используй личный кабинет.\u003c/p>\u003cp class=\"small-text muted\">После привязки Telegram новые учебные заявки появляются здесь под тем же номером. История прежних заказов доступна в боте.\u003c/p>\u003c/div>\u003ca class=\"button secondary\" href=\"https://t.me/Proekt13_bot\" target=\"_blank\" rel=\"noopener noreferrer\">Открыть бота \u003cspan aria-hidden=\"true\">↗\u003c/span>\u003c/a>\u003c/section>\u003c/section>","dashboard":"\u003cdiv class=\"dashboard-greeting\">\u003cspan class=\"eyebrow\">ЛИЧНЫЙ КАБИНЕТ\u003c/span>\u003ch1>Клиент А · демо\u003c/h1>\u003c/div>\u003csection class=\"dashboard-overview\" aria-label=\"Обзор заявок\">\u003cdiv class=\"project-orb\" aria-hidden=\"true\">\u003cspan class=\"orb-number\">13\u003c/span>\u003cspan class=\"orb-label\">ПРОЕКТ\u003c/span>\u003c/div>\u003cdiv class=\"dashboard-count\">Активных заявок\u003cstrong>2\u003c/strong>\u003c/div>\u003c/section>\u003cdiv class=\"dashboard-actions\">\u003ca href=\"#new\">\u003cspan class=\"action-icon\" aria-hidden=\"true\">＋\u003c/span>Новая заявка\u003c/a>\u003ca href=\"#orders\">\u003cspan class=\"action-icon\" aria-hidden=\"true\">◷\u003c/span>Мои заявки\u003c/a>\u003ca href=\"#catalog\">\u003cspan class=\"action-icon\" aria-hidden=\"true\">▤\u003c/span>Услуги\u003c/a>\u003ca href=\"#account\">\u003cspan class=\"action-icon\" aria-hidden=\"true\">○\u003c/span>Мой аккаунт\u003c/a>\u003c/div>\u003csection class=\"study-home\">\u003ch2>Где вы учитесь?\u003c/h2>\u003cdiv class=\"study-home-links\">\u003ca href=\"#study/school\">\u003cstrong>Школа\u003c/strong>\u003cspan>Домашнее задание, сложная тема или школьный проект.\u003c/span>\u003c/a>\u003ca href=\"#study/college\">\u003cstrong>СУЗ\u003c/strong>\u003cspan>Среднее учебное заведение. Практические задания, чертежи и отчёты по практике.\u003c/span>\u003c/a>\u003ca href=\"#study/university\">\u003cstrong>ВУЗ\u003c/strong>\u003cspan>Высшее учебное заведение. Предмет, расчёт, курсовая или подготовка к защите.\u003c/span>\u003c/a>\u003c/div>\u003c/section>\u003cdiv class=\"section-head\">\u003ch2>Последние заявки\u003c/h2>\u003ca href=\"#orders\">Все заявки ↗\u003c/a>\u003c/div>\u003cdiv class=\"card orders\">\u003cdiv class=\"order-row header\">\u003cspan>НОМЕР\u003c/span>\u003cspan>ОБРАЩЕНИЕ\u003c/span>\u003cspan>СТАТУС\u003c/span>\u003cspan class=\"date-cell\">СРОК\u003c/span>\u003c/div>\u003ca class=\"order-row\" href=\"#order/REQ-0002\">\u003cspan class=\"code-pill\">REQ-0002\u003c/span>\u003cspan>\u003cspan class=\"order-title\">Заявка: Оформление материалов\u003c/span>\u003cspan class=\"order-sub\">Оформление материалов · Бот · симуляция\u003c/span>\u003c/span>\u003cspan>\u003cspan class=\"badge new\">Новая\u003c/span>\u003c/span>\u003cspan class=\"date-cell muted\">Не указан\u003c/span>\u003c/a>\u003ca class=\"order-row\" href=\"#order/REQ-0001\">\u003cspan class=\"code-pill\">REQ-0001\u003c/span>\u003cspan>\u003cspan class=\"order-title\">Оформление отчёта · демо\u003c/span>\u003cspan class=\"order-sub\">Оформление материалов · Сайт\u003c/span>\u003c/span>\u003cspan>\u003cspan class=\"badge in_progress\">В работе\u003c/span>\u003c/span>\u003cspan class=\"date-cell muted\">Не указан\u003c/span>\u003c/a>\u003c/div>\u003cp class=\"status-note\">Переписка, сроки и версии файлов — в карточке каждой заявки.\u003c/p>","ordersView":"\u003cdiv class=\"card orders\">\u003cdiv class=\"order-row header\">\u003cspan>НОМЕР\u003c/span>\u003cspan>ОБРАЩЕНИЕ\u003c/span>\u003cspan>СТАТУС\u003c/span>\u003cspan class=\"date-cell\">СРОК\u003c/span>\u003c/div>\u003ca class=\"order-row\" href=\"#order/REQ-0002\">\u003cspan class=\"code-pill\">REQ-0002\u003c/span>\u003cspan>\u003cspan class=\"order-title\">Заявка: Оформление материалов\u003c/span>\u003cspan class=\"order-sub\">Оформление материалов · Бот · симуляция\u003c/span>\u003c/span>\u003cspan>\u003cspan class=\"badge new\">Новая\u003c/span>\u003c/span>\u003cspan class=\"date-cell muted\">Не указан\u003c/span>\u003c/a>\u003ca class=\"order-row\" href=\"#order/REQ-0001\">\u003cspan class=\"code-pill\">REQ-0001\u003c/span>\u003cspan>\u003cspan class=\"order-title\">Оформление отчёта · демо\u003c/span>\u003cspan class=\"order-sub\">Оформление материалов · Сайт\u003c/span>\u003c/span>\u003cspan>\u003cspan class=\"badge in_progress\">В работе\u003c/span>\u003c/span>\u003cspan class=\"date-cell muted\">Не указан\u003c/span>\u003c/a>\u003c/div>","application":"\u003cdiv class=\"page-heading\">\u003cdiv>\u003cspan class=\"eyebrow\">ОНЛАЙН-ЗАЯВКА\u003c/span>\u003ch1>Расскажите о задаче\u003c/h1>\u003cp>Номер заявки появится после сохранения на сервере. Для проверки используйте только вымышленные данные.\u003c/p>\u003c/div>\u003c/div>\u003cdiv class=\"form-layout\">\u003cform id=\"request-form\" class=\"card form-card\">\u003clabel class=\"field\">\u003cspan>Направление *\u003c/span>\u003cselect name=\"service_id\" required>\u003coption value=\"\">Выберите услугу\u003c/option>\u003coption value=\"engineering_review\" selected>Инженерные расчёты\u003c/option>\u003coption value=\"cad_review\" >Чертежи и CAD\u003c/option>\u003coption value=\"reliability_review\" >Надёжность\u003c/option>\u003coption value=\"oil_gas_economics\" >Нефтегазовая экономика\u003c/option>\u003coption value=\"document_format\" >Оформление материалов\u003c/option>\u003coption value=\"print\" >Подготовка к печати\u003c/option>\u003c/select>\u003c/label>\u003clabel class=\"field\">\u003cspan>Короткое название *\u003c/span>\u003cinput name=\"title\" required minlength=\"3\" maxlength=\"160\" placeholder=\"Например, проверить оформление отчёта\">\u003csmall>По этому названию вы найдёте заявку в кабинете.\u003c/small>\u003c/label>\u003clabel class=\"field\">\u003cspan>Что нужно сделать *\u003c/span>\u003ctextarea name=\"description\" required minlength=\"10\" maxlength=\"5000\" placeholder=\"Опишите задачу, исходные материалы и ожидаемый результат\">\u003c/textarea>\u003c/label>\u003cdiv class=\"form-two\">\u003clabel class=\"field\">\u003cspan>Тестовый контакт *\u003c/span>\u003cinput name=\"contact\" required maxlength=\"160\" placeholder=\"Например, demo@example.test\">\u003csmall>Для локального теста. Ничего не отправляется наружу.\u003c/small>\u003c/label>\u003clabel class=\"field\">\u003cspan>Желаемый срок\u003c/span>\u003cinput type=\"date\" name=\"deadline\">\u003csmall>Срок требует подтверждения администратора.\u003c/small>\u003c/label>\u003c/div>\u003clabel class=\"field\">\u003cspan>Тестовый файл\u003c/span>\u003cinput type=\"file\" name=\"file\" accept=\".txt,.pdf,.png,.jpg,.jpeg,.docx,.xlsx,.dxf,.cdw\">\u003csmall>До 4 МБ. Без настоящих персональных данных. Дополнительные версии можно приложить в карточке.\u003c/small>\u003c/label>\u003cp id=\"request-error\" class=\"form-feedback\" role=\"alert\" hidden>\u003c/p>\u003cbutton class=\"button\" type=\"submit\">Сохранить заявку ↗\u003c/button>\u003cp class=\"status-note\">Создание заявки не запускает платную услугу или внешнюю отправку.\u003c/p>\u003c/form>\u003caside class=\"card\">\u003cspan class=\"eyebrow\">ДАЛЬШЕ ПО ПОРЯДКУ\u003c/span>\u003ch3>Понятный процесс\u003c/h3>\u003col class=\"steps\">\u003cli>\u003cb>Заявка и материалы\u003c/b>Сохраняются под одним номером.\u003c/li>\u003cli>\u003cb>Уточнение\u003c/b>Администратор проверяет состав, срок и цену.\u003c/li>\u003cli>\u003cb>Работа и обратная связь\u003c/b>Переписка, файлы и история остаются в кабинете.\u003c/li>\u003c/ol>\u003cdiv class=\"notice-box\">Приём оплаты в этой версии отключён.\u003c/div>\u003c/aside>\u003c/div>"};const state={demo:false};const $=s=>document.querySelector(s);
+function customerCopy(){
+  if(state.demo)return;
+  const main=$('#main');
+  // Shared templates retain demo wording only in the explicitly selected demo mode.
+  const substitutions=[['Для проверки используйте только вымышленные данные.','После сохранения заявки можно добавить материалы и написать специалисту.'],['Тестовый контакт','Контакт для связи'],['Тестовый файл','Файл'],['Без настоящих персональных данных.','Приложите материалы по вашей задаче.'],['Для локального теста. Ничего не отправляется наружу.','Укажите удобный способ связи.'],['Тестовая стоимость','Стоимость'],[' ₽ · тест',' ₽'],['Приём оплаты в этой версии отключён.','Стоимость и способ оплаты согласуются отдельно.'],['Платёжный сервис не подключён. Деньги не принимаются.','Оплата через этот кабинет пока недоступна.'],['Цены ещё не утверждены.',''],['Это рабочая структура каталога. Фактический состав услуг и публичные тексты проходят отдельную проверку перед запуском. Гарантии оценки или успешной защиты не предлагаются.','Консультации помогают разобраться в задаче и улучшить собственные материалы.'],['Все обращения из сайта и симулятора бота находятся в одном реестре.','Здесь собраны обращения, доступные вашему аккаунту.'],['Приложите тестовые материалы.','Приложите материалы по вашей задаче.'],['Создайте тестовую заявку через сайт или пройдите диалог с ботом. Никакие вымышленные заказы не добавлены заранее.','Создайте первую заявку: опишите задачу и приложите материалы.'],['Создание заявки не запускает платную услугу или внешнюю отправку.','Создание заявки не означает согласия с платной услугой. Условия согласуются отдельно.']];
+  // Replace fixed template text nodes only, never user-authored order/message contents.
+  const contact=main.querySelector('input[name=contact]');if(contact)contact.placeholder='Телефон, Telegram или почта';
+  const walker=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){if(node.parentElement.closest('.preserve,.message,.order-title,.file-row,.timeline,h1,dd,option'))continue;let value=node.textContent;for(const [from,to] of substitutions)value=value.split(from).join(to);node.textContent=value;}
+}
+
+const names={publicHome:'Сайт',dashboard:'Кабинет',application:'Новая заявка',ordersView:'Заявки'};
+const studyHost = previewStudyAdapter(id => showStudy(id));
+function showStudy(branch){
+ document.body.classList.remove('public-mode');
+ document.body.dataset.role='client';document.body.dataset.view='study';
+ $('#review-screen').value='study';
+ $('#navigation').innerHTML='<a class="nav-link" href="#review/publicHome">Главная</a><a class="nav-link" href="#review/dashboard">Кабинет</a>';
+ document.querySelectorAll('.toolbar').forEach(t=>$('.topbar').appendChild(t));
+ window.Project13Study.mount($('#main'), branch, studyHost);
+ window.scrollTo(0,0);
+}
+function show(view){
+ if(view==='study')return showStudy();
+ if(!views[view])view='publicHome';
+ const pub=view==='publicHome'; document.body.classList.toggle('public-mode',pub);
+ document.body.dataset.role='client';document.body.dataset.view=view==='application'?'new':view==='ordersView'?'orders':'home';
+ $('#main').innerHTML=views[view];$('#review-screen').value=view;
+ $('#navigation').innerHTML=(pub?[['home/services','Услуги'],['home/process','Как работаем'],['home/philosophy','Манифест'],['home/prices','Цены'],['home/app','Приложение'],['home/referrals','Партнёрам'],['home/telegram','Telegram']]:[['review/dashboard','Главная'],['review/ordersView','Заявки'],['review/application','Новая заявка'],['review/publicHome','Сайт']]).map(([href,label])=>'<a class="nav-link" href="#'+href+'">'+label+'</a>').join('');
+ document.querySelectorAll('.toolbar').forEach(t=>(pub?$('.sidebar'):$('.topbar')).appendChild(t));
+ customerCopy();
+ $('#main').querySelectorAll('button').forEach(b=>{b.disabled=true;b.title='Функция недоступна в статическом просмотре';});
+ $('#main').querySelectorAll('input[type=file]').forEach(i=>{i.disabled=true;});
+ window.scrollTo(0,0);
+}
+document.addEventListener('submit',e=>e.preventDefault());
+$('#review-screen').addEventListener('change',e=>show(e.target.value));
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href');if(!href||!href.startsWith('#'))return;
+ e.preventDefault();
+ if(href==='#study'||href.startsWith('#study/'))return showStudy(href.split('/')[1]);
+ if(href==='#new'||href==='#new/study_consultation')return showStudy();
+ if(href.startsWith('#review/'))return show(href.slice(8));
+ if(href.startsWith('#home/')){if(!document.body.classList.contains('public-mode'))show('publicHome');document.getElementById('landing-'+href.slice(6))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
+ if(href.startsWith('#new'))return show('application');
+ if(href==='#orders'||href.startsWith('#order/'))return show('ordersView');
+ if(href==='#home'||href==='#account')return show('dashboard');
+ if(href==='#catalog'){show('publicHome');document.getElementById('landing-services').scrollIntoView();return;}
+ $('#preview-note').textContent='Это просмотр оформления. Рабочие функции остаются в основном приложении.';
+});
+if(location.hash.startsWith('#study'))showStudy(location.hash.split('/')[1]);else show('publicHome');
+</script></body></html>
